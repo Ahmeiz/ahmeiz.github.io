@@ -740,7 +740,7 @@ function setMode(m){mode=m;if(m!='idle'){wx=null;cls('walk',false)}cls('para',m=
 /* scroll: page moves, pup is left behind, then comes back */
 addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;lastScroll=performance.now();if(RM||mode=='drag'||mode=='lift'||mode=='away')return;idle=0;cls('zzz',false);
 const top=-S()-40,bot=innerHeight+40;y=Math.max(top-260,Math.min(bot+260,y-dy));
-if(y<GROUND()-4){if(mode=='idle'||mode=='rope'||mode=='fly')setMode('hold')}else if(y>GROUND()+4){if(mode=='idle'||mode=='chute'||mode=='fall')setMode('hold')}},{passive:true});
+if(y<GROUND()-4){if(mode=='idle'||mode=='rope'||mode=='fly')setMode('hold')}else if(y>GROUND()+4){if(mode=='idle'||mode=='chute'||mode=='fall'||mode=='rope')setMode('hold')}},{passive:true});
 /* pointer */
 addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(mode=='drag'){if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)moved=true;return}
 const r=d.getBoundingClientRect(),over=px>r.left&&px<r.right&&py>r.top&&py<r.bottom;cls('hov',over);
@@ -754,7 +754,7 @@ addEventListener('resize',()=>{hx=Math.min(hx,innerWidth-S()-8);if(mode=='idle')
 /* loop */
 function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const G=GROUND(),still=t-lastScroll>140;
 if(hx===null){hx=innerWidth-S()-26;x=hx;y=G}
-if(mode=='hold'){const dist=y<G?G-y:y-G;if(dist>30||still){setMode(y<G?(dist>70?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}}
+if(mode=='hold'){const dist=y<G?G-y:y-G;if((y<G&&dist>30)||still){setMode(y<G?(dist>70?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}}
 if(mode=='fall'&&G-y>150&&vy<500){setMode('chute');vy=0}
 if(mode=='rope'&&y-G>220){setMode('fly')}
 if(mode=='fall'){vy+=1800*dt;y+=vy*dt;x+=(hx-x)*Math.min(1,dt*6);if(y>=G){y=G;const imp=Math.min(.22,vy/4000);vy=0;setMode('idle');squash(imp)}}

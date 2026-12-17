@@ -510,14 +510,14 @@ const SVC=[['ph','AI receptionists','Every call answered, day or night','Agents 
 `<div class="ill"><div class="rank"><div><i>1</i>Competitor A</div><div><i>2</i>Competitor B</div><div class="me"><i>↑</i>Your business</div></div></div>`],
 ['br','Brand and design','Look as established as you are','Brand systems, from logo and palette to rules precise enough for AI tools to follow.',
 `<div class="ill"><div class="bk"><div style="background:#4d7cff"></div><div style="background:#f3f1ec"></div><div style="background:#1b1b1f;border:1px solid #333"></div><b>Aa</b></div></div>`]];
-const stg=$('stage');let si0=0,tm;
+const stg=$('stage');let si0=0,tm,rem=5000,st0=0;
 $('sl').innerHTML=SVC.map((v,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}"><svg viewBox="0 0 24 24">${SV[v[0]]}</svg>${v[1]}<span class="pg"></span></button>`).join('');
 $('scene').innerHTML=SVC.map((v,i)=>`<div class="sc${i?'':' on'}" role="tabpanel"><h3>${v[2]}</h3><p>${v[3]}</p>${v[4]}</div>`).join('');
 const sBtn=[...$('sl').children],sSc=[...$('scene').children];
-function showS(i){si0=i;sBtn.forEach((b,j)=>{b.setAttribute('aria-selected',j==i);const g=b.querySelector('.pg');g.style.animation='none';g.offsetWidth;g.style.animation=''});sSc.forEach((c,j)=>{c.classList.remove('on');if(j==i){void c.offsetWidth;c.classList.add('on')}});clearTimeout(tm);if(!RM&&!stg.classList.contains('paused'))tm=setTimeout(()=>showS((si0+1)%SVC.length),5000)}
+function showS(i){si0=i;sBtn.forEach((b,j)=>{b.setAttribute('aria-selected',j==i);const g=b.querySelector('.pg');g.style.animation='none';g.offsetWidth;g.style.animation=''});sSc.forEach((c,j)=>{c.classList.remove('on');if(j==i){void c.offsetWidth;c.classList.add('on')}});clearTimeout(tm);rem=5000;st0=performance.now();if(!RM&&!stg.classList.contains('paused'))tm=setTimeout(()=>showS((si0+1)%SVC.length),rem)}
 $('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showS(+b.dataset.i)});
-stg.addEventListener('pointerenter',()=>{stg.classList.add('paused');clearTimeout(tm)});
-stg.addEventListener('pointerleave',()=>{stg.classList.remove('paused');showS(si0)});
+stg.addEventListener('pointerenter',()=>{if(stg.classList.contains('paused'))return;stg.classList.add('paused');clearTimeout(tm);rem=Math.max(0,rem-(performance.now()-st0))});
+stg.addEventListener('pointerleave',()=>{stg.classList.remove('paused');st0=performance.now();clearTimeout(tm);if(!RM)tm=setTimeout(()=>showS((si0+1)%SVC.length),rem)});
 showS(0);
 const ar='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const PJ=[
@@ -754,7 +754,7 @@ addEventListener('resize',()=>{hx=Math.min(hx,innerWidth-S()-8);if(mode=='idle')
 /* loop */
 function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const G=GROUND(),still=t-lastScroll>140;
 if(hx===null){hx=innerWidth-S()-26;x=hx;y=G}
-if(mode=='hold'&&still){const dist=y<G?G-y:y-G;setMode(y<G?(dist>200?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}
+if(mode=='hold'){const dist=y<G?G-y:y-G;if(dist>30||still){setMode(y<G?(dist>70?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}}
 if(mode=='fall'){vy+=1800*dt;y+=vy*dt;x+=(hx-x)*Math.min(1,dt*6);if(y>=G){y=G;const imp=Math.min(.22,vy/4000);vy=0;setMode('idle');squash(imp)}}
 if(mode=="chute"){y+=Math.max(150,(G-y)*.8)*dt;x=hx+Math.sin(t/520)*14;if(y>=G-2){y=G;x=hx;setMode('idle');squash(.08);joy(900)}}
 if(mode=='fly'){y-=Math.max(140,(y-G)*1.1)*dt;x=hx+Math.sin(t/600)*10;if(y<=G+1){y=G;x=hx;setMode('idle');squash(.06);joy(900)}}

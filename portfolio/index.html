@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmed Mirza · Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a digital strategist who designs agentic AI systems, marketing automation and digital experiences. Visitors play with an interactive name, toggle a manual versus agentic workflow, try a phone menu demo and browse case studies with charts. Near-black design with an electric blue accent, like a designer or developer portfolio site. A small cartoon dog mascot follows the reader as they scroll and can be petted by moving the mouse over it, dragged around, hops around, fires a confetti cannon, sneezes, puts on sunglasses, flies off on balloons, parachutes down or floats up on balloons as the page scrolls, and walks on all fours, and plays fetch with bones and treats hidden behind cards that visitors can find and throw.">
+<meta name="description" content="Ahmed Mirza designs agentic AI systems, marketing automation and digital experiences. Case studies, results and toolkit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--card2:#1b1b1f;--ink:#f3f1ec;--mute:#9b9aa1;--line:#26262b;--ac:#4d7cff;--ac2:#9db6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;line-height:1.05;margin:0}
+a{color:var(--ac2)}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;font-size:15px}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s}
+nav.on{background:rgba(10,10,11,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;height:62px;gap:24px}
+nav .mk{font:800 18px "Plus Jakarta Sans";margin-right:auto;text-decoration:none;color:var(--ink)}
+nav .mk span{color:var(--ac)}
+nav .l{display:flex;gap:22px}
+nav .cv{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--ac);color:var(--ac2);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+nav .cv:hover{background:var(--ac);color:#fff}nav .cv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .l a{color:var(--mute);text-decoration:none;font-size:14px}nav .l a:hover{color:var(--ink)}
+@media(max-width:700px){nav .l a:not(:last-child){display:none}}
+</style>
+<nav id="nav"><div class="w"><a class="mk" href="#top">AM<span>.</span></a><div class="l"><a href="#work">Work</a><a href="#aivion">Aivion</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><a class="cv" href="Ahmed-Mirza-Resume.pdf" target="_blank" rel="noopener">Resume</a></div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .w{position:relative;width:100%}
+.hi{color:var(--mute);font-size:15px;margin:0 0 14px}
+.hi b{color:var(--ac2);font-weight:500}
+.name{font-size:clamp(64px,15.6vw,230px);font-weight:200;letter-spacing:-.045em;line-height:.88;user-select:none;cursor:default}
+.name .row{display:inline-block;white-space:nowrap;margin-right:.22em}
+@media(max-width:900px){.name{font-size:clamp(64px,21vw,190px)}.name .row{display:block;margin:0}}
+.name span{display:inline-block;font-weight:200;transition:font-weight .25s,color .25s,transform .25s}
+.name .dot{color:var(--ac)}
+.role{font:500 clamp(20px,2.6vw,30px) "Plus Jakarta Sans";margin:26px 0 0;min-height:1.3em}
+.role .cur{display:inline-block;width:3px;height:1em;background:var(--ac);vertical-align:-.12em;margin-left:4px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tag{max-width:36em;color:var(--mute);font-size:18px;margin:16px 0 30px}
+.tag b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hint{position:absolute;right:20px;bottom:-30px;color:var(--mute);font-size:12px}
+@media(hover:none){.hint{display:none}}
+</style>
+<header class="hero" id="top">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="w">
+  <p class="hi">Toronto, Canada · <b>open to remote and hybrid roles</b></p>
+  <h1 class="name" id="name" aria-label="Ahmed Mirza"><span class="row" data-t="Ahmed"></span><span class="row" data-t="Mirza."></span></h1>
+  <p class="role" aria-live="polite"><span id="role">Digital Strategist</span><span class="cur"></span></p>
+  <p class="tag">I design the systems that let a small team move like a big one: <b>agentic AI, marketing automation and digital experiences</b> that take work off people's plates and put better output in front of their audience.</p>
+  <div class="cta"><a class="btn p" href="#work">View work ↓</a><a class="btn" href="#contact">Get in touch</a></div>
+  <span class="hint">Move your cursor over my name</span>
+ </div>
+</header>
+
+<style>
+.proof{border-block:1px solid var(--line)}
+.proof .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof .c{padding:30px 20px;border-left:1px solid var(--line);container-type:inline-size}.proof .c:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font:300 clamp(26px,24cqi,58px)/1 "Plus Jakarta Sans";letter-spacing:-.03em;white-space:nowrap}
+.proof b i{font-style:normal;color:var(--ac)}
+.proof b span{display:inline;color:inherit;font-size:inherit;margin:0}
+.proof p{color:var(--mute);font-size:14px;margin:10px 0 0}
+@media(max-width:760px){.proof .w{grid-template-columns:repeat(2,minmax(0,1fr))}.proof .c{border-top:1px solid var(--line)}.proof .c:nth-child(odd){border-left:0;padding-left:0}}
+</style>
+<section class="proof" aria-label="Key numbers"><div class="w">
+ <div class="c"><b><span data-n="20" data-d="0">0</span><i>×</i></b><p>faster channel growth after I built my AI workflow</p></div>
+ <div class="c"><b><span data-n="2.6" data-d="1">0</span><i>M+</i></b><p>views across my YouTube channel</p></div>
+ <div class="c"><b>$<span data-n="1.6" data-d="1">0</span><i>M+</i></b><p>in media partnerships I managed for global brands</p></div>
+ <div class="c"><b>Hours<i>.</i></b><p>to stand up an AI voice agent once the client details are in hand</p></div>
+</div></section>
+
+<style>
+.sec{padding:100px 0}
+.eye{color:var(--ac2);font-size:14px;font-weight:600;margin:0 0 12px}
+.h2{font-size:clamp(36px,5.4vw,64px);font-weight:300;letter-spacing:-.03em;max-width:15em}
+.h2 b{font-weight:700}
+.lead{color:var(--mute);max-width:38em;font-size:17px;margin:18px 0 44px}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .3s,transform .3s}
+.cap:hover{border-color:var(--ac);transform:translateY(-3px)}
+.cap svg{width:30px;height:30px;stroke:var(--ac);fill:none;stroke-width:1.6}
+.cap h3{font-size:20px;margin:16px 0 6px}
+.cap p{margin:0 0 14px;color:var(--mute);font-size:14.5px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:12px;padding:2px 8px;border-radius:6px;background:transparent;border:1px solid #232327;color:#76757c;cursor:default}
+@media(max-width:960px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.caps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="about"><div class="w">
+ <p class="eye">What I do</p>
+ <h2 class="h2">Strategy, systems and story, <b>in one person.</b></h2>
+ <p class="lead">I've worked on both sides: marketing for global B2B media brands, and building AI and automation from scratch. I can plan the strategy, build the system and tell the story that sells it.</p>
+ <div class="caps" id="caps"></div>
+</div></section>
+
+<style>
+.sec{padding:100px 0}
+.eye{color:var(--ac2);font-size:14px;font-weight:600;margin:0 0 12px}
+.h2{font-size:clamp(36px,5.4vw,64px);font-weight:300;letter-spacing:-.03em;max-width:15em}
+.h2 b{font-weight:700}
+.lead{color:var(--mute);max-width:38em;font-size:17px;margin:18px 0 44px}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.layers div{background:var(--card);padding:26px 22px}
+.layers svg{width:34px;height:34px;stroke:var(--ac);fill:none;stroke-width:1.6}
+.layers h3{font-size:20px;margin:16px 0 6px}
+.layers p{margin:0;color:var(--mute);font-size:14.5px}
+.layers .who{display:inline-block;margin-top:14px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--ac2)}
+@media(max-width:900px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.layers{grid-template-columns:minmax(0,1fr)}}
+.sim{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.sim-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.sim-top h3{font-size:22px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ac);color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.st{border-radius:12px;padding:14px 10px;background:var(--card2);border:1px solid var(--line);transition:all .35s;text-align:center}
+.st svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.st b{display:block;font-size:13px;margin-top:6px}
+.st small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.st.h{border-color:var(--ac);color:var(--ac2)}
+.st.a{color:var(--mute)}
+.st.m{border-color:#5a5a62;color:var(--ink)}
+.sim-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sim-out div{border-top:1px solid var(--line);padding-top:14px}
+.sim-out b{font:300 34px/1 "Plus Jakarta Sans";display:block}
+.sim-out span{color:var(--mute);font-size:13.5px}
+.leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+@media(max-width:900px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.sim-out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="framework"><div class="w">
+ <p class="eye">My method</p>
+ <h2 class="h2">An agentic framework: <b>people make the calls, systems do the work.</b></h2>
+ <p class="lead">Every system I build follows the same four layers. Judgement stays with people, execution moves to AI agents and tools, and data closes the loop, so each run is faster and better than the last.</p>
+ <div class="layers" id="layers"></div>
+ <div class="sim">
+  <div class="sim-top"><h3>One video, two ways to make it</h3><div class="seg" role="group" aria-label="Workflow mode"><button id="mMan" aria-pressed="false">Manual</button><button id="mAg" aria-pressed="true">Agentic</button></div></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="leg" id="leg"></div>
+  <div class="sim-out" id="out"></div>
+ </div>
+</div></section>
+
+<style>
+.dark2{background:#0d0d0f;border-top:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
+.grow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.grow h3{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 22px}
+.rate{margin-bottom:22px}
+.rate .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.rate .t span{color:var(--mute);font-size:14px}
+.rate .t b{font:300 30px/1 "Plus Jakarta Sans"}
+.rate .tr{height:44px;background:var(--card2);border-radius:10px;overflow:hidden}
+.rate .f{height:100%;width:0;border-radius:10px;background:#4a4a52;transition:width 1.4s cubic-bezier(.2,.8,.2,1);min-width:6px}
+.rate.ai .f{background:linear-gradient(90deg,#2f5bff,var(--ac2))}
+.rate.ai .t b{color:var(--ac2)}
+.rate .t b small{font:500 13px Inter;color:var(--mute);margin-left:3px}
+.mult{display:flex;align-items:center;gap:18px;margin-top:6px;padding:18px 20px;border-radius:14px;border:1px solid var(--ac);background:rgba(77,124,255,.08)}
+.mult b{font:300 clamp(40px,4.4vw,56px)/1 "Plus Jakarta Sans";color:var(--ac2);letter-spacing:-.03em}
+.mult span{color:var(--ink);font-size:15px;max-width:22em}
+.math{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:13.5px}
+.math span{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.math i{font-style:normal;color:var(--mute)}
+.math .eq{border-color:var(--ac);color:var(--ac2);font-weight:600}
+.note{color:var(--mute);font-size:12.5px;margin:14px 0 0}
+.mile{display:grid;gap:12px}
+.mile div{background:var(--card2);border-radius:16px;padding:20px}
+.mile small{color:var(--mute);font-size:13px}
+.mile b{display:block;font:300 clamp(30px,3.4vw,44px)/1.05 "Plus Jakarta Sans";margin:6px 0 4px}
+.mile b em{font-style:normal;color:var(--ac2)}
+.mile span{color:var(--mute);font-size:14px}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.sys h3{font-size:24px;margin-bottom:10px}
+.sys p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kp div{background:var(--card2);border-radius:12px;padding:14px}
+.kp b{font:300 26px/1 "Plus Jakarta Sans";display:block}
+.kp span{color:var(--mute);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid #232327;color:#76757c}
+.vids{display:grid;gap:10px}
+.vid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .3s,transform .3s}
+.vid:hover{border-color:var(--ac);transform:translateX(4px)}
+.vid .n{font:300 34px/1 "Plus Jakarta Sans";color:var(--ac2);width:4.2em}
+.vid .n small{display:block;font:500 11.5px Inter;color:var(--mute);margin-top:6px}
+.vid b{display:block;font-size:14.5px}
+.vid span{color:var(--mute);font-size:13px}
+.bar{margin-bottom:14px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px}
+.bar .t span:last-child{font-weight:600}
+.bar .tr{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar .f{height:100%;width:0;background:var(--ac);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:900px){.grow,.sys{grid-template-columns:minmax(0,1fr)}.panel{padding:24px}}
+@media(max-width:520px){.kp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark2" id="work"><div class="w">
+ <p class="eye">TechSpective</p>
+ <h2 class="h2">I tested my AI systems on my own channel. <b>Growth went 20× faster.</b></h2>
+ <p class="lead">TechSpective took more than four years to reach 1,000 subscribers. In October 2026 I switched production to the AI workflow I designed. Eight weeks later it was close to 1,800.</p>
+ <div class="grow">
+  <div class="panel">
+   <h3>Subscribers gained per month</h3>
+   <p class="sub">Before and after the AI workflow</p>
+   <div class="rate"><div class="t"><span>2022 – Sep 2026 · manual production</span><b>~22<small>/mo</small></b></div><div class="tr"><div class="f" data-w="5.2%"></div></div></div>
+   <div class="rate ai"><div class="t"><span>Oct – Dec 2026 · AI workflow</span><b>~420<small>/mo</small></b></div><div class="tr"><div class="f" data-w="100%"></div></div></div>
+   <div class="mult"><b>20×</b><span>faster subscriber growth once production moved to the AI workflow</span></div>
+  </div>
+  <div class="mile">
+   <div><small>First 1,000 subscribers</small><b>4+ years</b><span>manual production, 2022 – Oct 2026</span></div>
+   <div><small>Next ~800 subscribers</small><b><em>8 weeks</em></b><span>with the AI workflow, Oct 23 – Dec 17, 2026</span></div>
+   <div><small>Share of all subscribers</small><b><em>44%</em> in 8 weeks</b><span>plus 2.6M+ lifetime views and YouTube Partner Program since Oct 2026</span></div>
+  </div>
+ </div>
+ <div class="sys">
+  <div class="panel">
+   <h3>The system behind it</h3>
+   <p>An agentic studio I designed and built. Claude orchestrates, local AI models do the heavy work, and an approved script comes out as a full release: edit or animation, graphics, sound, thumbnails, metadata, Shorts and cross-platform scheduling. Channel data feeds the next idea, and every review note becomes a rule.</p>
+   <div class="kp"><div><b>Days → hrs</b><span>per video, down from 3–5+ days</span></div><div><b>14+ scenes</b><span>in a reusable animation library</span></div><div><b>89 SFX</b><span>in a generated, reusable sound library</span></div><div><b>10 tracks</b><span>in an original music library</span></div></div>
+   <div class="chips" id="c1"></div>
+  </div>
+  <div class="panel">
+   <h3>Releases built end to end by the system</h3>
+   <p class="sub">~92K views across four AI-built videos · YouTube Studio, Dec 16, 2026</p>
+   <div class="vids" id="vids"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin:-10px 0 56px}
+.sl{display:grid;gap:8px;align-content:start}
+.sl button{all:unset;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:600 16px "Plus Jakarta Sans";transition:border-color .3s,background .3s}
+.sl button:hover{border-color:#44444c}
+.sl button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.sl svg{width:20px;height:20px;stroke:var(--ac2);fill:none;stroke-width:1.8;flex:none}
+.sl button[aria-selected=true]{border-color:var(--ac);background:rgba(77,124,255,.1)}
+.sl .pg{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac)}
+.sl button[aria-selected=true] .pg{animation:pg var(--dur,5s) linear forwards}
+.stage.paused .sl button[aria-selected=true] .pg{animation-play-state:paused}
+@keyframes pg{to{width:100%}}
+.scene{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:350px;overflow:hidden}
+.sc{position:absolute;inset:28px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none}
+.sc.on{opacity:1;transform:none;pointer-events:auto}
+.sc h3{font-size:24px}.sc>p{margin:0;color:var(--mute);font-size:15px;max-width:34em}
+.ill{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:150px}
+.sc.on .ap>*{animation:up .5s both}
+.sc.on .ap>*:nth-child(2){animation-delay:.6s}.sc.on .ap>*:nth-child(3){animation-delay:1.2s}.sc.on .ap>*:nth-child(4){animation-delay:1.8s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.msg{max-width:80%;padding:9px 13px;border-radius:12px;font-size:13.5px;background:var(--card2)}
+.msg.me{align-self:flex-end;background:rgba(77,124,255,.18);color:#dfe6ff}
+.badge{align-self:flex-start;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--ac);color:var(--ac2)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:120px}
+.cols div{flex:1;border-radius:6px 6px 2px 2px;background:var(--card2);height:var(--h)}
+.cols div:nth-child(n+4){background:var(--ac)}
+.sc.on .cols div{animation:gr .9s both}
+.cols div:nth-child(2){animation-delay:.1s!important}.cols div:nth-child(3){animation-delay:.2s!important}.cols div:nth-child(4){animation-delay:.4s!important}.cols div:nth-child(5){animation-delay:.55s!important}.cols div:nth-child(6){animation-delay:.7s!important}
+@keyframes gr{from{height:0}}
+.lg{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.chain{display:flex;align-items:center;justify-content:space-between;position:relative;padding:10px 0}
+.chain::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--line)}
+.chain span{position:relative;z-index:1;font-size:12px;padding:8px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.pulse{position:absolute;top:calc(50% - 5px);left:8%;width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac);z-index:2}
+.sc.on .pulse{animation:run 2.4s ease-in-out infinite}
+@keyframes run{to{left:90%}}
+.rank{display:grid;gap:6px;font-size:13.5px}
+.rank div{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--card2)}
+.rank i{font-style:normal;color:var(--mute);width:1.4em}
+.rank .me{background:rgba(77,124,255,.18);color:#dfe6ff}
+.sc.on .rank .me{animation:climb 1.6s .3s both}
+@keyframes climb{from{transform:translateY(60px);opacity:0}}
+.bk{display:flex;gap:10px;align-items:center}
+.bk div{width:46px;height:46px;border-radius:10px}
+.bk b{font:800 46px/1 "Plus Jakarta Sans";margin-left:auto}
+.sc.on .bk div{animation:up .4s both}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:400px}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.proj.sw-in{animation:up .45s both}
+.svc{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 40px}
+.svc span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.svc svg{width:18px;height:18px;stroke:var(--ac2);fill:none;stroke-width:1.8}
+.pick{color:var(--mute);font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.pick svg{width:18px;height:18px;stroke:var(--ac2);fill:none;stroke-width:1.8}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ptabs button{all:unset;cursor:pointer;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.ptabs button:hover{border-color:#44444c}
+.ptabs button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.ptabs button[aria-selected=true]{border-color:var(--ac);background:rgba(77,124,255,.12)}
+.ptabs small{display:block;color:var(--mute);font-size:12px}
+.ptabs b{display:block;font:600 16px "Plus Jakarta Sans";margin-top:4px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+.proj[hidden]{display:none}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.vis h4{margin:0;font:600 15px "Plus Jakarta Sans";color:var(--mute)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.info h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:18px;letter-spacing:-.01em}
+.blk{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.blk>b{font-size:13px;color:var(--ac2);font-weight:600;padding-top:2px}
+.blk p{margin:0;color:#d9d8d4;font-size:15px}
+.blk ul{margin:0;padding-left:18px;color:#d9d8d4;font-size:15px}.blk li{margin-bottom:5px}
+.met{display:flex;flex-wrap:wrap;gap:24px}
+.met b{font:300 28px/1 "Plus Jakarta Sans";display:block}
+.met span{font-size:12.5px;color:var(--mute)}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.keys button{all:unset;cursor:pointer;text-align:center;padding:12px 4px;border-radius:10px;background:var(--card2);font:600 20px "Plus Jakarta Sans";border:1px solid var(--line)}
+.keys button small{display:block;font:500 10.5px Inter;color:var(--mute);margin-top:2px}
+.keys button[aria-pressed=true]{border-color:var(--ac);color:var(--ac2)}
+.route{font-size:14.5px;min-height:3.2em;display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px}
+.route svg{flex:none;width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:1.8}
+.flow{display:grid;gap:8px}
+.flow div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
+.flow div.k{border-color:var(--ac);color:var(--ac2)}
+.flow i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;flex:none}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px}
+.ba div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ba b{display:block;font-size:12.5px;margin-bottom:8px;color:var(--mute)}
+.ba .af{border-color:var(--ac)}.ba .af b{color:var(--ac2)}
+.ba ul{margin:0;padding-left:16px}.ba li{margin-bottom:4px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw div{aspect-ratio:1.4;border-radius:12px;position:relative}
+.sw div span{position:absolute;left:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.92)}
+.sw div.lt span{color:#222}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}.ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.blk{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="sec" id="aivion"><div class="w">
+ <p class="eye">Aivion</p>
+ <h2 class="h2">I founded an AI and digital agency <b>and built its systems myself.</b></h2>
+ <p class="lead">Since 2022 I've run Aivion end to end: strategy, solution design, build and client delivery for healthcare, real estate and non-profit clients.</p>
+ <div class="stage" id="stage"><div class="sl" role="tablist" aria-label="Services" id="sl"></div><div class="scene" id="scene"></div></div>
+ <p class="pick"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10V8a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7H9a5 5 0 0 1-4-2l-2-3a1.6 1.6 0 0 1 2.6-1.9L7 13.5V11"/></svg>Select a project to see how it was built</p>
+ <div class="ptabs" role="tablist" id="ptabs"></div>
+ <div id="projs"></div>
+</div></section>
+
+<style>
+.xp{display:grid;gap:16px}
+.xp:hover .job{opacity:.45}.xp .job:hover{opacity:1;border-color:var(--ac);transform:translateY(-2px)}
+.job{transition:opacity .3s,border-color .3s,transform .3s;display:grid;grid-template-columns:13em minmax(0,1.4fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.job .when{color:var(--mute);font-size:14px}
+.job .when b{display:block;font:300 clamp(26px,2.3vw,32px)/1.05 "Plus Jakarta Sans";color:var(--ink);margin-bottom:8px;letter-spacing:-.02em;transition:color .3s}.xp .job:hover .when b{color:var(--ac2)}
+.job h3{font-size:clamp(22px,2.4vw,28px)}
+.job .org{color:var(--ac2);font-weight:600;margin:6px 0 14px}
+.job ul{margin:0;padding-left:18px;color:#d9d8d4;font-size:15px}.job li{margin-bottom:7px}
+.job .sk small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:10px}
+.job .big{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.job .big b{font:300 30px/1 "Plus Jakarta Sans";display:block}
+.job .big span{font-size:12.5px;color:var(--mute)}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.edu div{border-top:2px solid var(--ac);padding-top:14px}
+.edu small{color:var(--mute);font-size:13px}
+.edu b{display:block;font:600 17px "Plus Jakarta Sans";margin-top:4px}
+.edu span{color:var(--mute);font-size:14px}
+@media(max-width:960px){.job{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dark2" id="experience"><div class="w">
+ <p class="eye">Experience</p>
+ <h2 class="h2">Where I've <b>done the work.</b></h2>
+ <p class="lead">Marketing for global brands, an agency of my own and a channel built on my own systems. Each one shaped how I approach the next role.</p>
+ <div class="xp" id="xp"></div>
+ <div class="edu" id="edu"></div>
+</div></section>
+
+<style>
+.fil{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.fil svg{width:18px;height:18px;stroke:var(--ac2);fill:none;stroke-width:1.8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{all:unset;cursor:pointer;padding:11px 16px;border-radius:999px;border:1px solid #3a3a42;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);transition:all .2s}
+.tabs button:hover{border-color:var(--ac);color:var(--ac2)}
+.tabs button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.tabs button i{font-style:normal;color:var(--mute);font-weight:500;margin-left:6px}
+.tabs button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs button[aria-pressed=true] i{color:rgba(255,255,255,.75)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools{padding-top:24px;border-top:1px dashed #2a2a30}
+.tools span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:6px;background:transparent;border:1px solid #26262b;color:#d9d8d4;font-weight:500;font-size:15px;transition:all .3s;cursor:default}
+.tools span::before{content:"";width:5px;height:5px;border-radius:50%;background:#55545b;transition:background .3s}
+.tools span.on::before{background:var(--ac2)}
+.tools span.on{border-color:var(--ac);color:#fff;background:rgba(77,124,255,.16)}
+.tools span.off{opacity:.22}
+</style>
+<section class="sec" id="toolkit"><div class="w">
+ <p class="eye">Toolkit</p>
+ <h2 class="h2">The stack, <b>by job.</b></h2>
+ <p class="lead">The platforms I build with, grouped by discipline.</p>
+ <p class="fil"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filter by discipline: tap one to highlight its tools</p>
+ <div class="tabs" id="tabs" role="group" aria-label="Filter tools by discipline"></div>
+ <div class="tools" id="tools"></div>
+</div></section>
+
+<style>
+#contact{border-top:1px solid var(--line);padding:110px 0 60px}
+#contact h2{font-size:clamp(44px,8vw,110px);font-weight:200;letter-spacing:-.04em}
+#contact h2 b{font-weight:800;color:var(--ac)}
+#contact p{color:var(--mute);max-width:34em;font-size:18px;margin:20px 0 30px}
+.btn.cvb{border-color:var(--ac);color:var(--ac2)}.btn.cvb:hover{background:var(--ac);color:#fff}
+.addr{margin-top:22px;color:var(--mute);font-size:14px}
+footer{margin-top:80px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<section id="contact"><div class="w">
+ <h2>Let's build <b>what's next.</b></h2>
+ <p>Open to remote and hybrid (Greater Toronto Area) roles in AI implementation, marketing automation, marketing operations and digital strategy.</p>
+ <div class="cta"><a class="btn p" href="mailto:ahmed.mirza1201@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/ahmed-mirza-1201">LinkedIn</a><a class="btn" href="https://www.youtube.com/@mrtechspective">YouTube</a><a class="btn" href="https://aivion.ca">Aivion</a><a class="btn cvb" href="Ahmed-Mirza-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+ <p class="addr">ahmed.mirza1201@gmail.com</p>
+ <footer><span>© 2026 Ahmed Mirza</span><span>Designed and built with an agentic workflow</span></footer>
+</div></section>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=id=>document.getElementById(id);
+addEventListener('scroll',()=>$('nav').classList.toggle('on',scrollY>40),{passive:true});
+
+/* interactive name */
+const name=$('name');
+name.querySelectorAll('.row').forEach(r=>{r.innerHTML=[...r.dataset.t].map(c=>`<span class="${c=='.'?'dot':''}" aria-hidden="true">${c}</span>`).join('')});
+const L=[...name.querySelectorAll('span span')];
+function weigh(px,py){L.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.hypot(px-(b.left+b.width/2),py-(b.top+b.height/2)),k=Math.max(0,1-d/260);s.style.fontWeight=Math.round(200+600*k);s.style.transform=`translateY(${-k*10}px)`;if(!s.classList.contains('dot'))s.style.color=k>.55?'var(--ac2)':''})}
+name.addEventListener('pointermove',e=>weigh(e.clientX,e.clientY));
+name.addEventListener('pointerleave',()=>weigh(-9999,-9999));
+function wave(){if(RM)return;L.forEach((s,i)=>setTimeout(()=>{s.style.fontWeight=800;s.style.transform='translateY(-10px)';setTimeout(()=>{s.style.fontWeight=200;s.style.transform=''},380)},i*70))}
+name.addEventListener('click',wave);setTimeout(wave,500);
+
+/* role typer */
+const roles=['Digital Strategist','Automation Architect','AI Systems Builder','Visual Storyteller'];let ri=0;const R=$('role');
+if(!RM)setInterval(()=>{ri=(ri+1)%roles.length;const t=roles[ri];let n=0;R.textContent='';const iv=setInterval(()=>{R.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(iv)},45)},2800);
+
+/* node network */
+const cv=$('net'),cx=cv.getContext('2d');let W,H,P=[],mx=-999,my=-999;
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;P=Array.from({length:Math.min(70,Math.round(W*H/26000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+const ro=new ResizeObserver(size);ro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)*devicePixelRatio;my=(e.clientY-b.top)*devicePixelRatio});
+function draw(){cx.clearRect(0,0,W,H);const D=150*devicePixelRatio;for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+for(let i=0;i<P.length;i++){const a=P[i],dm=Math.hypot(a.x-mx,a.y-my);for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){cx.strokeStyle=`rgba(77,124,255,${(1-d/D)*(dm<D*1.5?.7:.18)})`;cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+cx.fillStyle=dm<D*1.5?'#9db6ff':'rgba(157,182,255,.45)';cx.beginPath();cx.arc(a.x,a.y,1.8*devicePixelRatio,0,7);cx.fill()}
+if(!RM)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+/* count-up + bars on view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+if(el.dataset.n){const n=+el.dataset.n,d=+el.dataset.d,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=(n*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(step)};RM?el.textContent=n.toFixed(d):requestAnimationFrame(step)}
+if(el.dataset.w)el.style.width=el.dataset.w}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+
+/* framework layers */
+const ic={dir:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',orc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',exe:'<path d="M4 17l6-6-6-6M12 19h8"/>',lrn:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>'};
+const layers=[['dir','Direct','Strategy, standards and sign-off at defined checkpoints.','People'],['orc','Orchestrate','An AI agent plans the job, follows the rules and coordinates every step.','Agent'],['exe','Execute','Tools and models do the work: code, media, APIs and MCP connectors.','Systems'],['lrn','Learn','Results and review notes feed back as new rules for the next run.','Data loop']];
+$('layers').innerHTML=layers.map(l=>`<div><svg viewBox="0 0 24 24">${ic[l[0]]}</svg><h3>${l[1]}</h3><p>${l[2]}</p><span class="who">${l[3]}</span></div>`).join('');
+
+/* manual vs agentic */
+const si={idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>',script:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',edit:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/>',gfx:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',snd:'<path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/>',pkg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/>',soc:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 11l7.6-4.6M8.2 13l7.6 4.6"/>',trk:'<path d="M3 3v18h18"/><path d="M7 14l3-3 3 2 5-6"/>'};
+const stages=[['idea','Idea','Ranked from channel data','Pick topic'],['script','Script','Drafted to channel rules','Approve'],['voice','Voice','Local voice model',''],['edit','Edit','Transcribed, auto-cut',''],['gfx','Graphics','Scene kit renders','Approve stills'],['snd','Sound','Generated SFX + music',''],['pkg','Package','Titles, tags, 4K thumbs','Pick'],['soc','Social','Scheduled to IG + TikTok',''],['trk','Tracking','48-hour launch watch','Final review']];
+function mode(ag){$('mAg').setAttribute('aria-pressed',ag);$('mMan').setAttribute('aria-pressed',!ag);
+$('pipe').innerHTML=stages.map(s=>{const c=ag?(s[3]?'h':'a'):'m';return `<div class="st ${c}"><svg viewBox="0 0 24 24">${si[s[0]]}</svg><b>${s[1]}</b><small>${ag?(s[3]||s[2]):'By hand'}</small></div>`}).join('');
+$('leg').innerHTML=ag?'<span><i style="background:var(--ac)"></i>Human sign-off</span><span><i style="background:#3a3a40"></i>Handled by the system</span>':'<span><i style="background:#5a5a62"></i>Every stage done by hand</span>';
+$('out').innerHTML=(ag?[['5','human checkpoints'],['Hours','per finished video'],['Every run','improves the rules']]:[['9','stages done by hand'],['3–5+ days','per finished video'],['None','feedback loop']]).map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}
+$('mAg').onclick=()=>mode(true);$('mMan').onclick=()=>mode(false);mode(true);
+
+
+/* capabilities */
+const CI={ai:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',au:'<path d="M4 7h11l-3-3M20 17H9l3 3"/>',st:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',ux:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9h6M7 13h10"/>'};
+const caps=[['ai','AI implementation','Voice agents, agentic workflows and local models, from design to deployment.',['Claude','MCP','Allo','Prompt engineering']],['au','Marketing automation','Lifecycle campaigns, CRM and workflow automation that run without babysitting.',['Marketo','HubSpot','Zapier','n8n']],['st','Digital strategy','Positioning, go-to-market and measurement, tied to numbers that matter.',['GA4','SEO/SEM','A/B testing','KPIs']],['ux','UX and storytelling','Conversion-led web, brand systems and video, informed by a cinema background.',['Figma','Remotion','Final Cut','Brand']]];
+$('caps').innerHTML=caps.map(c=>`<div class="cap"><svg viewBox="0 0 24 24">${CI[c[0]]}</svg><h3>${c[1]}</h3><p>${c[2]}</p><div class="tg">${c[3].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+
+/* flagship */
+$('c1').innerHTML=['Claude','Python','Remotion','Blender','Whisper','Local voice model','FLUX + Qwen image','YouTube APIs','Buffer','Final Cut Pro'].map(t=>`<span>${t}</span>`).join('');
+$('vids').innerHTML=[['34K','views in 72 hours','I Ran Qwen 4 on My M5 Max Mac Studio','Fully animated · 54K+ views total'],['289','subscribers from one video','I Set Up My Own Private AI','My best subscriber converter · 28K+ views'],['100%','3D reconstruction','How a Learjet Fell 26,000 Feet','No footage existed, so I rebuilt the flight in Blender'],['6','Shorts per release','The Downfall of Bitcoin?','Auto-cut, captioned and scheduled to Instagram and TikTok']].map(v=>`<div class="vid"><div class="n">${v[0]}<small>${v[1]}</small></div><div><b>${v[2]}</b><span>${v[3]}</span></div></div>`).join('');
+document.querySelectorAll('[data-w]').forEach(e=>io.observe(e));
+
+/* aivion */
+const SV={ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/>',au:'<path d="M4 7h11l-3-3M20 17H9l3 3"/>',gr:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',br:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>'};
+void [['ph','AI receptionists'],['web','Websites'],['au','Automation'],['gr','Search and growth'],['br','Brand and design']].map(s=>`<span><svg viewBox="0 0 24 24">${SV[s[0]]}</svg>${s[1]}</span>`).join('');
+
+const SVC=[['ph','AI receptionists','Every call answered, day or night','Agents that answer FAQs, sort callers by need and route them to the right person, in more than one language.',
+`<div class="ill ap"><span class="badge">Call answered at 9:12 p.m.</span><div class="msg">Hi, do you deliver on weekends?</div><div class="msg me">Yes, Saturdays 10 to 4. Want me to book a slot?</div><div class="msg">Please, this Saturday.</div></div>`],
+['web','Websites','Sites built around how people click','Conversion-led pages with one clear action, fast load times and the tracking to prove it works.',
+`<div class="ill"><div class="cols"><div style="--h:30%"></div><div style="--h:38%"></div><div style="--h:34%"></div><div style="--h:58%"></div><div style="--h:74%"></div><div style="--h:92%"></div></div><div class="lg"><span>Before</span><span>Enquiries after relaunch</span></div></div>`],
+['au','Automation','Admin handed to systems that never forget','Follow-ups, data entry and handoffs wired together with agents, Zapier, Make, n8n and webhooks.',
+`<div class="ill"><div class="chain"><span>New lead</span><span>Qualify</span><span>CRM</span><span>Follow-up</span><span>Report</span><i class="pulse"></i></div></div>`],
+['gr','Search and growth','Found by the right people','SEO, paid search and analytics, reported against the numbers that actually matter.',
+`<div class="ill"><div class="rank"><div><i>1</i>Competitor A</div><div><i>2</i>Competitor B</div><div class="me"><i>↑</i>Your business</div></div></div>`],
+['br','Brand and design','Look as established as you are','Brand systems, from logo and palette to rules precise enough for AI tools to follow.',
+`<div class="ill"><div class="bk"><div style="background:#4d7cff"></div><div style="background:#f3f1ec"></div><div style="background:#1b1b1f;border:1px solid #333"></div><b>Aa</b></div></div>`]];
+const stg=$('stage');let si0=0,tm;
+$('sl').innerHTML=SVC.map((v,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}"><svg viewBox="0 0 24 24">${SV[v[0]]}</svg>${v[1]}<span class="pg"></span></button>`).join('');
+$('scene').innerHTML=SVC.map((v,i)=>`<div class="sc${i?'':' on'}" role="tabpanel"><h3>${v[2]}</h3><p>${v[3]}</p>${v[4]}</div>`).join('');
+const sBtn=[...$('sl').children],sSc=[...$('scene').children];
+function showS(i){si0=i;sBtn.forEach((b,j)=>{b.setAttribute('aria-selected',j==i);const g=b.querySelector('.pg');g.style.animation='none';g.offsetWidth;g.style.animation=''});sSc.forEach((c,j)=>{c.classList.remove('on');if(j==i){void c.offsetWidth;c.classList.add('on')}});clearTimeout(tm);if(!RM&&!stg.classList.contains('paused'))tm=setTimeout(()=>showS((si0+1)%SVC.length),5000)}
+$('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showS(+b.dataset.i)});
+stg.addEventListener('pointerenter',()=>{stg.classList.add('paused');clearTimeout(tm)});
+stg.addEventListener('pointerleave',()=>{stg.classList.remove('paused');showS(si0)});
+showS(0);
+const ar='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const PJ=[
+{k:'AI voice agent',t:'Multilingual AI receptionist',
+vis:`<h4>Try the phone menu</h4><div class="keys" id="keys"></div><div class="route" id="route"></div>`,
+ch:'A Canadian non-profit food bank ran on one staff-answered line. Calls were missed at busy times and after hours, and many callers speak Arabic or Urdu/Hindi.',
+b:['Designed the AI agent, knowledge base and plain-language routing rules on Allo','Built a three-language menu that never leaves a caller stuck','Versioned every build like software patch notes, then turned it into a reusable kit'],
+m:[['Hours','to build, with client details ready'],['3','languages'],['9','docs from 1 data file']],s:['Allo','Claude + MCP','Prompt engineering','Node.js','Python']},
+{k:'Agentic operations',t:'AI agents on live business systems',
+vis:`<h4>How a change ships</h4><div class="flow">${['Request comes in','Agent plans the job','Tools act via MCP','Human approval','Live and verified'].map((s,i)=>`<div class="${i==3?'k':''}"><i>${i+1}</i>${s}</div>`).join('')}</div>`,
+ch:'Running delivery solo meant hours lost to vendor dashboards, retyped settings and manual uploads.',
+b:['Connected Claude by MCP to the phone platform, web host and file system','Agents configure receptionists, deploy sites with rollbacks and generate client documents','Approval gates on anything that ships or costs money; AI never handles passwords'],
+m:[['3','production workflows'],['1','approval per deploy'],['0','manual uploads']],s:['Claude','MCP','Zapier','Make','n8n','Webhooks']},
+{k:'Web and conversion',t:'Conversion-led website rebuild',
+vis:`<h4>Before and after</h4><div class="ba"><div><b>Before</b><ul><li>Wrong business name</li><li>Stock AI clichés</li><li>Fake star ratings</li><li>Dead social links</li></ul></div><div class="af"><b>After</b><ul><li>5 outcome-led services</li><li>One clear call to action</li><li>Custom booking calendar</li><li>Inbox-safe signed emails</li></ul></div></div>`,
+ch:'A generic AI-builder site that didn\'t explain the offer or match the brand.',
+b:['Directed a hand-coded rebuild with AI as the developer','Structured every page around one action: book a free call','Added technical SEO and versioned deploys with two rollbacks'],
+m:[['~3 days','to live'],['1,800','lines, no frameworks'],['4','versions in month one']],s:['HTML/CSS/JS','PHP','DKIM','Search Console']},
+{k:'Brand system',t:'A brand system AI can follow',
+vis:`<h4>Colour system</h4><div class="sw" id="sw"></div>`,
+ch:'A logo with no rules around it, right before marketing was due to start.',
+b:['Ran the project with AI as art director and made the final calls','Logo kit, colour and type system with accessibility rules','23-page brand book written precisely enough for AI tools to apply'],
+m:[['23','page brand book'],['14','logo files'],['10','core rules']],s:['Brand strategy','Art direction','Typography','Python PDF']}];
+$('ptabs').innerHTML=PJ.map((p,i)=>`<button role="tab" id="pt${i}" aria-controls="pp${i}" aria-selected="${i==0}"><small>${p.k}</small><b>${p.t}</b></button>`).join('');
+$('projs').innerHTML=PJ.map((p,i)=>`<div class="proj" role="tabpanel" id="pp${i}" aria-labelledby="pt${i}" ${i?'hidden':''}><div class="vis">${p.vis}</div><div class="info"><h3>${p.t}</h3><div class="blk"><b>Challenge</b><p>${p.ch}</p></div><div class="blk"><b>What I built</b><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="blk"><b>Impact</b><div class="met">${p.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div><div class="blk"><b>Stack</b><div class="tg">${p.s.map(x=>`<span>${x}</span>`).join('')}</div></div></div></div>`).join('');
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.id.slice(2);PJ.forEach((_,i)=>{$('pt'+i).setAttribute('aria-selected',i==n);const el=$('pp'+i);el.hidden=i!=n;el.classList.remove('sw-in');if(i==n){void el.offsetWidth;el.classList.add('sw-in')}})});
+const keys=[['1','English'],['2','Arabic'],['3','Urdu/Hindi'],['9','Departments'],['—','No key']];
+const rt=['AI agent answers FAQs, sorts the caller by need and transfers to the right staff member.','Routed to an Arabic-speaking staff member with a recorded prompt.','Routed to an Urdu/Hindi-speaking staff member with a recorded prompt.','Optional department list for direct transfers.','Falls back to the AI agent, so no caller ever gets stuck.'];
+$('keys').innerHTML=keys.map((k,i)=>`<button aria-pressed="${i==0}" data-i="${i}">${k[0]}<small>${k[1]}</small></button>`).join('');
+const setK=i=>{$('keys').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('route').innerHTML=ar+'<span>'+rt[i]+'</span>'};
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setK(b.dataset.i)});setK(0);
+$('sw').innerHTML=[['#F58220','Orange'],['#0E1726','Ink'],['#0A1220','Midnight'],['#FBF8F3','Paper',1],['#FFE9D6','Peach',1],['#A64A09','Ember']].map(s=>`<div class="${s[2]?'lt':''}" style="background:${s[0]}"><span>${s[1]} ${s[0]}</span></div>`).join('');
+
+/* experience */
+const XP=[['Aivion','Aug 2022 – present','Founder & Digital Strategy Lead','AI & digital agency · Mississauga',['Lead every engagement from discovery and proposal to launch and support','Architected AI voice receptionists, agentic workflows and a repeatable deployment playbook','Designed conversion-focused websites and lead-gen pages for healthcare and real estate clients'],[['Hours','to build an AI agent'],['4','systems shipped']],['AI implementation','Solution design','Client delivery','Web & UX']],
+['Brunico','Sept 2025 – May 2026','Marketing Coordinator','Brunico Communications · Realscreen & NATPE · Toronto',['Primary marketing point of contact for Realscreen and NATPE, two global B2B media brands','Managed contra partnership agreements valued at $1.6M+','Supported the Realscreen paywall launch and the first fully digital Realscreen Awards','Ran lifecycle campaigns in Marketo with segmentation and reporting'],[['$1.6M+','partnerships'],['2','global brands']],['Marketo','Lifecycle email','Partnerships','Analytics']],
+['TechSpective','2022 – present','Creator & Systems Builder','YouTube tech channel · 2.6M+ views',['Write, voice and produce tech storytelling videos','Designed and built the AI production pipeline that runs the channel','Grew about 20× faster after switching to the AI workflow; monetized Oct 2026'],[['2.6M+','views'],['~1,800','subscribers']],['Storytelling','Video production','AI pipelines','YouTube analytics']]];
+$('xp').innerHTML=XP.map(x=>`<article class="job"><div class="when"><b>${x[0]}</b>${x[1]}</div><div><h3>${x[2]}</h3><p class="org">${x[3]}</p><ul>${x[4].map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="sk"><div class="big">${x[5].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div><small>Skills used</small><div class="tg">${x[6].map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
+$('edu').innerHTML=[['2022','BA, Digital Enterprise Management','University of Toronto'],['2023','Google UX Design Specialization','Coursera'],['2024','Microsoft Dynamics 365 CRM & Power Platform','Udemy']].map(e=>`<div><small>${e[0]}</small><b>${e[1]}</b><span>${e[2]}</span></div>`).join('');
+
+/* toolkit */
+const T={'AI & agents':['Claude','MCP connectors','ChatGPT','Gemini','Allo voice agents','Prompt engineering','Knowledge bases'],'Automation':['Zapier','Make','n8n','Webhooks & APIs','Python','Buffer','Browser automation'],'Local AI':['Whisper','Voice cloning','FLUX','Qwen image','AI upscaling','LM Studio'],'Marketing & CRM':['Marketo','HubSpot','Salesforce','Dynamics 365','Mailchimp','Lifecycle email','Segmentation'],'Web & creative':['HTML/CSS/JS','PHP','WordPress','Figma','Adobe XD','Photoshop','Remotion','Blender','Final Cut Pro'],'Growth & data':['GA4','YouTube Analytics','SEO/SEM','Meta Ads','Google Ads','A/B testing']};
+const all=[...new Set(Object.values(T).flat())];
+$('tools').innerHTML=all.map(t=>`<span>${t}</span>`).join('');
+$('tabs').innerHTML=[['All',all.length],...Object.entries(T).map(([k,v])=>[k,v.length])].map((k,i)=>`<button aria-pressed="${i==0}" data-k="${k[0]}">${k[0]}<i>${k[1]}</i></button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const set=T[b.dataset.k];$('tools').querySelectorAll('span').forEach(s=>{s.className=set?(set.includes(s.textContent)?'on':'off'):''})});
+
+/* scroll reveal */
+if(!RM){const ro2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro2.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.cap,.layers,.sim,.panel,.mile>div,.stage,.ptabs,.proj:not([hidden]),.job,.edu>div,.h2,.lead').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*80)+'ms';ro2.observe(el)})}
+}
+</script>
+
+<style>
+#pup{position:fixed;left:0;top:0;z-index:30;width:112px;height:112px;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
+#pup.drag{cursor:grabbing}
+#pup svg{width:100%;height:100%;overflow:visible;display:block}
+#pup .sq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#pup .head{transform-box:view-box;transform-origin:50px 58px;transition:transform .5s cubic-bezier(.25,1,.4,1)}
+#pup .tail{transform-box:fill-box;transform-origin:0% 100%;animation:ptw 1.1s ease-in-out infinite alternate}
+#pup.hov .tail,#pup.joy .tail{animation-duration:.32s}
+#pup.zzz .tail{animation-duration:3s}
+@keyframes ptw{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+#pup .earL{transform-box:fill-box;transform-origin:70% 8%;animation:pel 3.2s ease-in-out infinite alternate}
+#pup .earR{transform-box:fill-box;transform-origin:30% 8%;animation:per 3.2s ease-in-out infinite alternate}
+@keyframes pel{to{transform:rotate(6deg)}}@keyframes per{to{transform:rotate(-6deg)}}
+#pup.hang .earL{animation:none;transform:rotate(-22deg)}#pup.hang .earR{animation:none;transform:rotate(22deg)}
+#pup .breath{transform-box:fill-box;transform-origin:50% 100%;animation:pbr 3.6s ease-in-out infinite}
+@keyframes pbr{50%{transform:scaleY(1.025)}}
+#pup .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:plid 5s infinite}
+@keyframes plid{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+#pup .happy,#pup .sleepy,#pup .tongue,#pup .zz{opacity:0;transition:opacity .25s}
+#pup.joy .open,#pup.zzz .open{opacity:0}#pup .open{transition:opacity .25s}
+#pup.joy .happy{opacity:1}#pup.joy .tongue{opacity:1}
+#pup.zzz .sleepy,#pup.zzz .zz{opacity:1}
+#pup .blush{transition:opacity .3s;opacity:.45}#pup.joy .blush{opacity:.85}
+#pup .zz text{font:700 12px "Plus Jakarta Sans",sans-serif;fill:#9db6ff;animation:pzz 2.4s infinite}
+#pup .zz text:nth-child(2){animation-delay:1s}
+@keyframes pzz{from{opacity:0;transform:translate(0,4px)}40%{opacity:1}to{opacity:0;transform:translate(8px,-14px)}}
+#pup .paws{transition:transform .25s}
+#pup.climb .paws{animation:pclimb .5s ease-in-out infinite alternate}
+@keyframes pclimb{from{transform:translateY(-34px) rotate(-4deg)}to{transform:translateY(-26px) rotate(4deg)}}
+#pup.hang .legs{animation:pdang 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes pdang{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#pup .chute,#pup .ball{opacity:0;transition:opacity .4s;transform-box:view-box;transform-origin:50px 42px}
+#pup .gear{transform-box:view-box;transform-origin:50px 42px;transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#pup.para .chute,#pup.fly .ball{opacity:1}#pup.para .chute .gear,#pup.fly .ball .gear{transform:scale(1)}
+
+#pup .side{display:none}#pup.walk .side{display:block}#pup.walk .sq{display:none}
+#pup .leg{transform-box:fill-box;transform-origin:50% 8%}
+#pup.walk .l1,#pup.walk .l4{animation:pleg .3s ease-in-out infinite alternate}
+#pup.walk .l2,#pup.walk .l3{animation:pleg .3s ease-in-out infinite alternate-reverse}
+@keyframes pleg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+#pup.walk .sbod{animation:psb .3s ease-in-out infinite alternate}
+@keyframes psb{to{transform:translateY(-2px)}}
+#pup .tail2{transform-box:fill-box;transform-origin:100% 100%;animation:ptw .35s ease-in-out infinite alternate}
+#pup .ear2{transform-box:fill-box;transform-origin:60% 5%;animation:pel .3s ease-in-out infinite alternate}
+#pup.fast .leg{animation-duration:.15s!important}#pup.fast .sbod{animation-duration:.15s}
+.pfly{left:0;top:0;width:38px;height:38px}.pfly.chew svg{animation:pchew .18s ease-in-out infinite alternate}
+@keyframes pchew{to{transform:rotate(14deg) translateY(-3px)}}
+#pup .cannon{opacity:0;transform-box:view-box;transform-origin:60px 80px;transform:translateY(10px) scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+#pup.blast .cannon{opacity:1;transform:none}#pup.blast.recoil .cannon{transform:translate(-5px,4px) rotate(-6deg);transition-duration:.08s}#pup.blast.recoil .sq{transform:translateX(-4px)}
+#pup .shades{opacity:0;transform:translateY(-16px);transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+#pup.cool .shades{opacity:1;transform:none}
+#pup.sniff .head{transform:rotate(-8deg) translateY(-3px)!important;transition:transform .9s ease-in}
+#pup.achoo .head{transform:rotate(10deg) translateY(4px)!important;transition:transform .08s}
+#pup .tg2{opacity:0}#pup.joy .tg2{opacity:1}
+.ploot{all:unset;position:absolute;z-index:-1;width:38px;height:38px;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ploot.free{z-index:25}
+.ploot:hover{transform:var(--out) scale(1.15)}.ploot:focus-visible{outline:2px solid var(--ac2);border-radius:6px}
+.ploot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.ploot svg{animation:plw 3.2s ease-in-out infinite}
+@keyframes plw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.phunt{position:fixed;left:16px;bottom:16px;z-index:33;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 13px Inter;color:var(--ink);cursor:pointer;transition:border-color .3s}
+.phunt:hover{border-color:var(--ac)}.phunt svg{width:22px;height:22px}
+.pcard{position:fixed;left:16px;bottom:64px;z-index:34;width:min(320px,calc(100vw - 32px));padding:20px;border-radius:18px;background:#141416;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s,transform .35s}
+.pcard.show{opacity:1;transform:none;pointer-events:auto}
+.pcard h4{margin:0 0 10px;font:700 18px "Plus Jakarta Sans";display:flex;align-items:center;gap:8px}
+.pcard h4 svg{width:26px;height:26px}
+.pcard ol{margin:0 0 16px;padding-left:20px;color:#d9d8d4;font-size:14px}.pcard li{margin-bottom:6px}
+.pcard button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--ac);color:#fff;font:600 14px Inter}
+.pcard button:focus-visible,.phunt:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.pfly{position:fixed;z-index:32;pointer-events:none}.pfly svg{width:100%;height:100%}
+#prope{position:fixed;top:0;z-index:29;width:4px;margin-left:-2px;border-radius:2px;background:repeating-linear-gradient(180deg,#c9a173 0 6px,#a77f52 6px 12px);display:none;pointer-events:none}
+.pht{position:fixed;z-index:31;pointer-events:none;animation:pht 1.4s ease-out forwards}
+.pht svg{width:16px;height:16px;display:block}
+@keyframes pht{to{transform:translate(var(--dx),-54px) scale(1.25);opacity:0}}
+.pbub{position:fixed;z-index:31;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--ink);color:var(--bg);font:600 13px/1.3 Inter;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;max-width:220px;white-space:normal}
+.pbub.show{opacity:1;transform:none}
+@media (max-width:600px){#pup{width:86px;height:86px}}
+</style>
+<div id="prope"></div>
+<div class="pbub" id="pbub"></div>
+<div id="pup" role="img" aria-label="Biscuit, a cartoon puppy you can pet, drag and play with">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+ <g class="chute"><g class="gear">
+  <path d="M8 -38 Q50 -78 92 -38 Q81 -44 71 -38 Q60 -45 50 -38 Q40 -45 29 -38 Q19 -44 8 -38 Z" fill="#4d7cff"/>
+  <path d="M29 -38 Q40 -45 50 -38 Q50 -66 50 -59 Q38 -60 29 -38Z" fill="#f3f1ec"/><path d="M71 -38 Q60 -45 50 -38 L50 -59 Q62 -60 71 -38Z" fill="#9db6ff"/>
+  <path d="M8 -38 L36 40 M29 -38 L40 40 M71 -38 L60 40 M92 -38 L64 40" stroke="#d9d8d4" stroke-width="1" fill="none"/>
+ </g></g>
+ <g class="ball"><g class="gear">
+  <path d="M30 -2 Q34 20 42 44 M52 -10 Q50 18 50 44 M72 -2 Q66 20 58 44" stroke="#d9d8d4" stroke-width="1" fill="none"/>
+  <ellipse cx="30" cy="-16" rx="12" ry="15" fill="#ff7aa2"/><ellipse cx="52" cy="-26" rx="13" ry="16" fill="#4d7cff"/><ellipse cx="72" cy="-16" rx="12" ry="15" fill="#ffd166"/>
+  <ellipse cx="26" cy="-21" rx="3" ry="5" fill="#fff" opacity=".5"/><ellipse cx="48" cy="-32" rx="3" ry="5" fill="#fff" opacity=".5"/><ellipse cx="68" cy="-21" rx="3" ry="5" fill="#fff" opacity=".5"/>
+ </g></g>
+ <g class="flip"><ellipse cx="50" cy="97" rx="26" ry="3.5" fill="#000" opacity=".35" class="shadow"/>
+ <g class="sq">
+  <path class="tail" d="M70 80 C80 78 86 70 84 60 C89 66 90 78 80 86 Z" fill="#d2903f"/>
+  <g class="breath">
+   <g class="legs">
+    <ellipse cx="30" cy="88" rx="11" ry="8" fill="#d99a4e"/><ellipse cx="70" cy="88" rx="11" ry="8" fill="#d99a4e"/>
+   </g>
+   <path d="M28 92 C24 70 32 56 50 56 C68 56 76 70 72 92 Z" fill="#e3a65a"/>
+   <path d="M40 92 C38 76 42 64 50 62 C58 64 62 76 60 92 Z" fill="#fff8ef"/>
+   <path d="M42 62 L50 69 L58 62" fill="none" stroke="#4d7cff" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="50" cy="71" r="3" fill="#ffd166" stroke="#e0a800" stroke-width=".8"/>
+   <g class="paws"><ellipse cx="42" cy="93" rx="7" ry="5" fill="#fff8ef"/><ellipse cx="58" cy="93" rx="7" ry="5" fill="#fff8ef"/><path d="M40 94v2M43 94v2M56 94v2M59 94v2" stroke="#d9c7ad" stroke-width="1" stroke-linecap="round"/></g>
+  </g>
+  <g class="cannon"><g transform="rotate(-38 60 76)"><rect x="54" y="68" width="34" height="13" rx="5" fill="#4d7cff"/><rect x="84" y="66" width="7" height="17" rx="2.5" fill="#2f5bff"/><rect x="62" y="68" width="5" height="13" fill="#ffd166"/><rect x="72" y="68" width="5" height="13" fill="#ff7aa2"/></g></g>
+  <g class="head">
+   <path class="earL" d="M27 26 C14 26 10 44 14 58 C17 64 24 62 26 55 C28 46 30 36 33 30 Z" fill="#b8743a"/>
+   <path class="earR" d="M73 26 C86 26 90 44 86 58 C83 64 76 62 74 55 C72 46 70 36 67 30 Z" fill="#b8743a"/>
+   <ellipse cx="50" cy="38" rx="27" ry="25" fill="#e3a65a"/>
+   <path d="M47 14 C48 22 46 30 44 38 L56 38 C54 30 52 22 53 14 Z" fill="#fff8ef"/>
+   <ellipse cx="50" cy="47" rx="14" ry="10.5" fill="#fff8ef"/>
+   <ellipse class="blush" cx="33" cy="47" rx="4.5" ry="3" fill="#ff9bb5"/><ellipse class="blush" cx="67" cy="47" rx="4.5" ry="3" fill="#ff9bb5"/>
+   <g class="open">
+    <g><ellipse cx="38" cy="37" rx="6" ry="7" fill="#2a1d14"/><ellipse cx="62" cy="37" rx="6" ry="7" fill="#2a1d14"/></g>
+    <g class="pupil"><circle cx="40" cy="34.5" r="2.3" fill="#fff"/><circle cx="64" cy="34.5" r="2.3" fill="#fff"/><circle cx="36.5" cy="39.5" r="1" fill="#fff"/><circle cx="60.5" cy="39.5" r="1" fill="#fff"/></g>
+    <rect class="lid" x="31" y="29.5" width="14" height="15" rx="6" fill="#e3a65a"/><rect class="lid" x="55" y="29.5" width="14" height="15" rx="6" fill="#e3a65a"/>
+   </g>
+   <g class="happy" fill="none" stroke="#2a1d14" stroke-width="2.4" stroke-linecap="round"><path d="M32 38 Q38 31 44 38"/><path d="M56 38 Q62 31 68 38"/></g>
+   <g class="sleepy" fill="none" stroke="#2a1d14" stroke-width="2.2" stroke-linecap="round"><path d="M32 37 Q38 41 44 37"/><path d="M56 37 Q62 41 68 37"/></g>
+   <ellipse cx="50" cy="44" rx="4.6" ry="3.4" fill="#2a1d14"/><ellipse cx="48.6" cy="43" rx="1.3" ry=".8" fill="#fff" opacity=".8"/>
+   <path d="M44 50 Q47 53 50 50 Q53 53 56 50" fill="none" stroke="#2a1d14" stroke-width="1.5" stroke-linecap="round"/>
+   <path class="tongue" d="M47.5 51.5 Q50 59 52.5 51.5 Z" fill="#ff7aa2"/>
+   <g class="zz"><text x="74" y="16">z</text><text x="82" y="6">z</text></g>
+   <g class="shades"><path d="M29 31h42" stroke="#111" stroke-width="2.4"/><rect x="29" y="30" width="18" height="12" rx="5" fill="#111"/><rect x="53" y="30" width="18" height="12" rx="5" fill="#111"/><path d="M32 33l5 0M56 33l5 0" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+  </g>
+
+ </g>
+  <g class="side">
+   <path class="tail2" d="M23 60 C14 56 12 44 17 36 C19 42 22 50 28 56 Z" fill="#d2903f"/>
+   <g class="leg l1"><rect x="25" y="64" width="8" height="25" rx="4" fill="#d99a4e"/><ellipse cx="29" cy="90" rx="5.5" ry="3.2" fill="#f3e3cc"/></g>
+   <g class="leg l2"><rect x="57" y="64" width="8" height="25" rx="4" fill="#d99a4e"/><ellipse cx="61" cy="90" rx="5.5" ry="3.2" fill="#f3e3cc"/></g>
+   <g class="sbod">
+    <ellipse cx="46" cy="62" rx="26" ry="14" fill="#e3a65a"/>
+    <ellipse cx="50" cy="69" rx="16" ry="6.5" fill="#fff8ef"/>
+    <path d="M64 50 Q60 60 66 68" stroke="#4d7cff" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="66.5" cy="69" r="2.6" fill="#ffd166"/>
+    <circle cx="76" cy="44" r="17" fill="#e3a65a"/>
+    <path d="M78 28 C82 32 84 38 85 44 L90 44 C88 36 84 30 80 27Z" fill="#fff8ef"/>
+    <ellipse cx="89" cy="50" rx="9.5" ry="7" fill="#fff8ef"/>
+    <ellipse cx="97.5" cy="47" rx="3.4" ry="2.8" fill="#2a1d14"/>
+    <path d="M89 54 Q92 56.5 95 54" stroke="#2a1d14" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path class="tg2" d="M91 55 Q92.5 61 95 55Z" fill="#ff7aa2"/>
+    <ellipse cx="81" cy="41" rx="3.2" ry="4" fill="#2a1d14"/><circle cx="82.2" cy="39.6" r="1.2" fill="#fff"/>
+    <ellipse cx="84" cy="49" rx="3" ry="2" fill="#ff9bb5" opacity=".6"/>
+    <path class="ear2" d="M70 30 C62 30 60 44 63 54 C66 58 71 55 72 49 C73 42 73 36 74 32Z" fill="#b8743a"/>
+   </g>
+   <g class="leg l3"><rect x="33" y="65" width="8" height="24" rx="4" fill="#e3a65a"/><ellipse cx="37" cy="90" rx="5.5" ry="3.2" fill="#fff8ef"/></g>
+   <g class="leg l4"><rect x="65" y="65" width="8" height="24" rx="4" fill="#e3a65a"/><ellipse cx="69" cy="90" rx="5.5" ry="3.2" fill="#fff8ef"/></g>
+  </g>
+ </g>
+</svg>
+</div>
+<script>
+{
+const d=document.getElementById('pup'),rope=document.getElementById('prope'),bub=document.getElementById('pbub');
+const head=d.querySelector('.head'),pupil=d.querySelector('.pupil'),sq=d.querySelector('.sq');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=()=>d.offsetWidth,GROUND=()=>innerHeight-S()-10;
+const chuteG=d.querySelector('.chute'),ballG=d.querySelector('.ball');let hopP=0,hopFrom=0,hopTo=0,hopGoal=0,liftV=0,anticT=10,busy=false;let drift=0,gear='chute',wanderT=5,wx=null,face=1,found=0,TOTAL=5;
+let hx=null,x=0,y=0,vx=0,vy=0,mode='idle',lastY=scrollY,lastScroll=0,idle=0,petAmt=0,joyT=0,px=-1,py=-1,dragOff=[0,0],downAt=null,moved=false,last=performance.now(),greeted=false;
+const cls=(c,on)=>d.classList.toggle(c,on);
+function heart(){const r=d.getBoundingClientRect(),e=document.createElement('span');e.className='pht';e.style.left=(r.left+r.width*(.3+Math.random()*.4))+'px';e.style.top=(r.top+r.height*.1)+'px';e.style.setProperty('--dx',(Math.random()*30-15)+'px');e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#ff7aa2"/></svg>';document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+function say(t,ms=2600){const r=d.getBoundingClientRect();bub.textContent=t;bub.style.right=Math.max(10,innerWidth-r.right+10)+'px';bub.style.left='auto';bub.style.top=Math.max(10,r.top-44)+'px';bub.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>bub.classList.remove('show'),ms)}
+function squash(a){sq.style.transform=`scale(${1+a*.5},${1-a})`;setTimeout(()=>sq.style.transform='',140)}
+function joy(ms=1400){joyT=ms;idle=0}
+function setMode(m){mode=m;if(m!='idle'){wx=null;cls('walk',false)}cls('para',m=='chute'||(m=='drift'&&gear=='chute'));cls('fly',m=='fly'||m=='lift');cls('climb',m=='rope');cls('hang',m=='drag'||m=='chute'||m=='fly'||m=='rope'||m=='drift'||m=='lift');rope.style.display=m=='rope'?'block':'none'}
+/* scroll: page moves, pup is left behind, then comes back */
+addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;lastScroll=performance.now();if(RM||mode=='drag')return;idle=0;cls('zzz',false);
+const top=-S()-40,bot=innerHeight+40;y=Math.max(top-260,Math.min(bot+260,y-dy));
+if(y<GROUND()-4){if(mode=='idle'||mode=='rope'||mode=='fly')setMode('hold')}else if(y>GROUND()+4){if(mode=='idle'||mode=='chute'||mode=='fall')setMode('hold')}},{passive:true});
+/* pointer */
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(mode=='drag'){if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)moved=true;return}
+const r=d.getBoundingClientRect(),over=px>r.left&&px<r.right&&py>r.top&&py<r.bottom;cls('hov',over);
+if(over&&mode=='idle'){petAmt+=Math.hypot(e.movementX||0,e.movementY||0);if(petAmt>160){petAmt=0;joy(1600);heart();if(Math.random()<.35)say(['Good boy!','Best scratches ever.','More, please!'][Math.floor(Math.random()*3)],1800)}}
+if(Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2))<260){idle=0;if(d.classList.contains('zzz')){cls('zzz',false);say('Oh! Hi again.',1600)}}},{passive:true});
+d.addEventListener('pointerdown',e=>{if(RM)return;e.preventDefault();d.setPointerCapture(e.pointerId);downAt=[e.clientX,e.clientY];moved=false;dragOff=[e.clientX-x,e.clientY-y];setMode('drag');cls('drag',true);cls('zzz',false)});
+let smp=[];d.addEventListener('pointermove',e=>{if(mode!='drag')return;const now=performance.now();smp.push([now,e.clientX,e.clientY]);smp=smp.filter(q=>now-q[0]<120);const tx=e.clientX-dragOff[0],ty=e.clientY-dragOff[1];vx=tx-x;x+=(tx-x)*.35;y+=(ty-y)*.35});
+d.addEventListener('pointerup',e=>{cls('drag',false);if(mode!='drag')return;if(!moved){setMode('idle');x=hx;y=GROUND();joy(1500);squash(.12);heart();heart();say(['Woof!','Arf!','Hi! I\'m Biscuit.'][Math.floor(Math.random()*3)],1600);return}
+y=Math.min(y,GROUND());let svx=0,svy=0;if(smp.length>1){const a=smp[0],b=smp[smp.length-1],dtm=Math.max(16,b[0]-a[0]);svx=(b[1]-a[1])/dtm*1000;svy=(b[2]-a[2])/dtm*1000}smp=[];drift=Math.abs(svx)<180?0:Math.max(-420,Math.min(420,svx*.45));gear='chute';if(GROUND()-y<40){hx=Math.max(24,Math.min(innerWidth-S()-24,x));setMode('fall')}else setMode('drift')});
+addEventListener('resize',()=>{hx=Math.min(hx,innerWidth-S()-8);if(mode=='idle')y=GROUND()});
+/* loop */
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const G=GROUND(),still=t-lastScroll>140;
+if(hx===null){hx=innerWidth-S()-26;x=hx;y=G}
+if(mode=='hold'&&still){const dist=y<G?G-y:y-G;setMode(y<G?(dist>200?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}
+if(mode=='fall'){vy+=1800*dt;y+=vy*dt;x+=(hx-x)*Math.min(1,dt*6);if(y>=G){y=G;const imp=Math.min(.22,vy/4000);vy=0;setMode('idle');squash(imp)}}
+if(mode=="chute"){y+=Math.max(150,(G-y)*.8)*dt;x=hx+Math.sin(t/520)*14;if(y>=G-2){y=G;x=hx;setMode('idle');squash(.08);joy(900)}}
+if(mode=='fly'){y-=Math.max(140,(y-G)*1.1)*dt;x=hx+Math.sin(t/600)*10;if(y<=G+1){y=G;x=hx;setMode('idle');squash(.06);joy(900)}}
+if(mode=='rope'){y-=Math.max(70,(y-G)*.9)*dt*(0.75+0.25*Math.sin(t/120));x=hx;rope.style.left=(x+S()/2)+'px';rope.style.height=Math.max(0,y+S()*.3)+'px';if(y<=G+1){y=G;setMode('idle');squash(.06);joy(900);say('Made it!',1400)}}
+if(mode=='drift'){y+=Math.max(gear=='ball'?70:110,(G-y)*(gear=='ball'?.45:.7))*dt;x+=drift*dt;drift*=Math.exp(-1.6*dt);const lo=24,hi=innerWidth-S()-24;if(x<lo+60&&drift<0)drift*=Math.exp(-6*dt);if(x>hi-60&&drift>0)drift*=Math.exp(-6*dt);x=Math.max(lo,Math.min(hi,x));if(y>=G-2){y=G;hx=x;drift=0;setMode('idle');squash(.08);joy(900)}}
+if(mode=='hop'){hopP+=dt/.36;if(hopP>=1){hx=hopTo;x=hx;y=G;squash(.07);const tgt=toy&&!toy.held&&!toy.eating?Math.max(24,Math.min(innerWidth-S()-24,toy.x+19-S()/2)):hopGoal;if(Math.abs(tgt-hx)>6){hopGoal=tgt;hopFrom=hx;hopTo=hx+Math.sign(tgt-hx)*Math.min(70,Math.abs(tgt-hx));hopP=0}else{setMode('idle')}}else{x=hopFrom+(hopTo-hopFrom)*hopP;y=G-Math.sin(Math.PI*hopP)*20}}
+if(mode=='lift'){liftV=Math.min(260,liftV+160*dt);y-=liftV*dt;x=hx+Math.sin(t/500)*8;if(y<-S()-80){setMode('away');setTimeout(()=>{hx=24+Math.random()*(innerWidth-S()-48);x=hx;y=-S()-80;setMode('chute')},5000+Math.random()*5000)}}
+if(mode=='idle'){x+=(hx-x)*Math.min(1,dt*5);y=G;
+ if(toy&&!toy.held&&!toy.eating){const tg=Math.max(24,Math.min(innerWidth-S()-24,toy.x+19-S()/2));if(Math.abs(tg-hx)>6)hopStart(tg);else if(toy.landed)eat()}
+ else if(!d.classList.contains('hov')&&!d.classList.contains('zzz')&&joyT<=0&&!busy){anticT-=dt;if(anticT<=0){anticT=14+Math.random()*6;antic()}}}
+toyTick(dt);const sw=mode=='chute'||mode=='fly'?Math.cos(t/520)*10:0,tilt=Math.max(-22,Math.min(22,-(drift/22)-sw*.8));const tg=mode=='drift'||mode=='chute'||mode=='fly'?`rotate(${tilt.toFixed(1)}deg)`:'';chuteG.style.transform=tg;ballG.style.transform=tg;
+d.style.transform=`translate(${x}px,${y}px) rotate(${mode=='drag'?Math.max(-18,Math.min(18,vx*1.2)):0}deg)`;
+/* gaze */
+const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35;let gx=0,gy=0;
+if(px>=0){const a=Math.atan2(py-cy,px-cx),k=Math.min(1,Math.hypot(px-cx,py-cy)/220);gx=Math.cos(a)*2.4*k;gy=Math.sin(a)*2.2*k}
+pupil.setAttribute('transform',`translate(${gx.toFixed(2)} ${gy.toFixed(2)})`);
+head.style.transform=mode=='idle'&&px>=0?`rotate(${Math.max(-9,Math.min(9,(px-cx)/40)).toFixed(1)}deg)`:'';
+if(joyT>0){joyT-=dt*1000;cls('joy',true)}else cls('joy',false);
+idle+=dt;if(mode=='idle'&&idle>30&&!d.classList.contains('zzz'))cls('zzz',true);
+if(!greeted&&t>2500&&mode=='idle'){greeted=true;say('Hi, I\'m Biscuit! Give me a pet, and help me find the bones and treats hidden around this page.',5600)}
+requestAnimationFrame(tick)}
+function hopStart(g){hopGoal=g;hopFrom=hx;hopTo=hx+Math.sign(g-hx)*Math.min(70,Math.abs(g-hx));hopP=0;setMode('hop')}
+function confetti(){const r=d.getBoundingClientRect(),ox=r.left+r.width*.86,oy=r.top+r.height*.38,C=['#4d7cff','#9db6ff','#ffd166','#ff7aa2','#f3f1ec'];
+for(let i=0;i<28;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;left:${ox}px;top:${oy}px;width:${5+Math.random()*4}px;height:${8+Math.random()*6}px;background:${C[i%5]};border-radius:2px;z-index:31;pointer-events:none`;document.body.appendChild(e);
+const ang=-Math.PI/2+.35+(Math.random()-.5)*1.1,v=220+Math.random()*260,dx=Math.cos(ang)*v,dy=Math.sin(ang)*v;
+e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*360}deg)`,opacity:1,offset:.45},{transform:`translate(${dx*1.25}px,${dy+260}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1700+Math.random()*500,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>e.remove()}}
+let bag=[],lastA='';function antic(){if(!bag.length){bag=['hop','balloon','cannon','shades','sneeze'].sort(()=>Math.random()-.5);if(bag[0]==lastA)bag.push(bag.shift())}const pick=bag.shift();lastA=pick;
+if(pick=='hop'){let g=24+Math.random()*(innerWidth-S()-48);if(Math.abs(g-hx)<160)g=hx>innerWidth/2?hx-220:hx+220;hopStart(Math.max(24,Math.min(innerWidth-S()-24,g)))}
+if(pick=='balloon'){say('Be right back!',1500);liftV=20;setTimeout(()=>{if(mode=='idle')setMode('lift')},600)}
+if(pick=='shades'){busy=true;cls('cool',true);setTimeout(()=>say(['Looking good.','Too cool for this page.','Deal with it.'][Math.floor(Math.random()*3)],1600),500);setTimeout(()=>{cls('cool',false);busy=false},3200)}
+if(pick=='sneeze'){busy=true;cls('sniff',true);setTimeout(()=>{cls('sniff',false);cls('achoo',true);say('Achoo!',1200);squash(.16);const r=d.getBoundingClientRect();for(let i=0;i<6;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;left:${r.left+r.width*.5}px;top:${r.top+r.height*.42}px;width:${8+Math.random()*8}px;height:${8+Math.random()*8}px;border-radius:50%;background:#f3f1ec;opacity:.85;z-index:31;pointer-events:none`;document.body.appendChild(e);const a=Math.PI*(1.1+Math.random()*.8);e.animate([{transform:'translate(0,0) scale(.4)',opacity:.9},{transform:`translate(${Math.cos(a)*-60}px,${Math.sin(a)*40-10}px) scale(1.4)`,opacity:0}],{duration:700+Math.random()*300,easing:'ease-out'}).onfinish=()=>e.remove()}
+hx=Math.min(innerWidth-S()-24,hx+26);setTimeout(()=>{cls('achoo',false);busy=false},500)},1100)}
+if(pick=='cannon'){busy=true;cls('blast',true);say('Party time!',1500);setTimeout(()=>{cls('recoil',true);confetti();setTimeout(()=>cls('recoil',false),220)},900);setTimeout(()=>{cls('blast',false);busy=false;joy(900)},2200)}}
+requestAnimationFrame(tick);
+const BONE='<svg viewBox="0 0 40 40"><g transform="rotate(-35 20 20)" fill="#fff6e6" stroke="#cdb48c" stroke-width="1.4"><circle cx="8" cy="15" r="5.5"/><circle cx="8" cy="25" r="5.5"/><circle cx="32" cy="15" r="5.5"/><circle cx="32" cy="25" r="5.5"/><rect x="7" y="14.5" width="26" height="11" rx="3" stroke="none"/><path d="M11 14.5h18M11 25.5h18" fill="none"/></g></svg>',TREAT='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#c98a4b"/><circle cx="9.5" cy="10" r="1.2" fill="#7a4a22"/><circle cx="14" cy="11" r="1.2" fill="#7a4a22"/><circle cx="11" cy="14.5" r="1.2" fill="#7a4a22"/></svg>';
+function hide(){const hosts=[...document.querySelectorAll('.cap,#work .panel,.mile>div,.job,.sim')].filter(h=>h.offsetParent);
+for(let i=hosts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[hosts[i],hosts[j]]=[hosts[j],hosts[i]]}
+hosts.slice(0,TOTAL).forEach((h,i)=>{if(getComputedStyle(h).position=='static')h.style.position='relative';h.parentElement.style.isolation='isolate';const e=document.createElement('button'),b=i<3;e.className='ploot';e.innerHTML=b?BONE:TREAT;e.setAttribute('aria-label',b?'Hidden bone':'Hidden treat');
+const side=['top','right','left'][Math.floor(Math.random()*3)],f=15+Math.random()*65;
+if(side=='top'){e.style.top='-22px';e.style.left=f+'%';e.style.setProperty('--out','translateY(-10px)')}else{e.style.top=f+'%';e.style[side]='-22px';e.style.setProperty('--out',side=='right'?'translateX(10px)':'translateX(-10px)')}
+e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();grab(e,b,ev)};e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();const r=e.getBoundingClientRect();grab(e,b,{clientX:r.left+19,clientY:r.top+19});release()}};h.appendChild(e)})}
+let toy=null;
+function placeToy(){toy.el.style.transform=`translate(${toy.x}px,${toy.y}px) rotate(${toy.rot}deg)`}
+function grab(e,b,ev){const r=e.getBoundingClientRect();e.remove();const el=document.createElement('div');el.className='pfly';el.innerHTML=b?BONE:TREAT;el.style.left=el.style.top='0';document.body.appendChild(el);
+if(toy&&toy.el)toy.el.remove();toy={el,x:r.left,y:r.top,vx:0,vy:0,held:true,landed:false,b,smp:[],off:[ev.clientX-r.left,ev.clientY-r.top],moved:false,sx:ev.clientX,sy:ev.clientY,rot:0,eating:false};placeToy();idle=0;cls('zzz',false)}
+function release(){if(!toy||!toy.held)return;toy.held=false;const q=toy.smp;let vx=0,vy=0;if(q.length>1){const a=q[0],b=q[q.length-1],dt=Math.max(16,b[0]-a[0]);vx=(b[1]-a[1])/dt*1000;vy=(b[2]-a[2])/dt*1000}
+if(!toy.moved){const dr=d.getBoundingClientRect(),dx=dr.left+dr.width/2-toy.x;vx=Math.sign(dx)*Math.min(700,Math.abs(dx)*1.1);vy=-520}
+toy.vx=Math.max(-1500,Math.min(1500,vx*.9));toy.vy=Math.max(-1500,Math.min(1500,vy*.9));if(!toy.moved||Math.hypot(vx,vy)>300)say(['Fetch!','Go get it!','Ooh, a '+(toy.b?'bone':'treat')+'!'][Math.floor(Math.random()*3)],1300)}
+addEventListener('pointermove',e=>{if(!toy||!toy.held)return;const now=performance.now();toy.smp.push([now,e.clientX,e.clientY]);toy.smp=toy.smp.filter(q=>now-q[0]<110);if(Math.hypot(e.clientX-toy.sx,e.clientY-toy.sy)>6)toy.moved=true;toy.x=e.clientX-toy.off[0];toy.y=e.clientY-toy.off[1];toy.rot=Math.max(-30,Math.min(30,(e.movementX||0)*2));placeToy()});
+addEventListener('pointerup',release);addEventListener('pointercancel',release);
+function toyTick(dt){if(!toy||toy.held||toy.landed)return;const fl=innerHeight-46,W=innerWidth;toy.vy+=1800*dt;toy.x+=toy.vx*dt;toy.y+=toy.vy*dt;toy.rot+=toy.vx*dt*.25;toy.rot=Math.max(-25,Math.min(25,toy.rot));
+if(toy.x<24){toy.x=24;toy.vx=Math.abs(toy.vx)*.3}if(toy.x>W-62){toy.x=W-62;toy.vx=-Math.abs(toy.vx)*.3}if(toy.y<-40&&toy.vy<0)toy.vy*=.6;
+if(toy.y>=fl){toy.y=fl;if(Math.abs(toy.vy)>260){toy.vy*=-.32;toy.vx*=.6}else{toy.vy=0;toy.vx=0;toy.landed=true;toy.rot=0}}placeToy()}
+function eat(){toy.eating=true;const t=toy;joy(2200);t.el.classList.add('chew');say(t.b?'Nom nom! Thank you!':'Crunch! Delicious.',1800);
+setTimeout(()=>{t.el.style.transition='opacity .35s';t.el.style.opacity='0';for(let i=0;i<4;i++)setTimeout(heart,i*110);found++;upd();if(found==TOTAL){setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(heart,i*100);say('You found them all! Best human ever.',3000)},500)}setTimeout(()=>{t.el.remove();if(toy===t)toy=null},400)},1500)}
+const upd=()=>{};setTimeout(hide,1400);
+}
+</script>
+</body>
+</html>

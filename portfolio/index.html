@@ -756,6 +756,7 @@ function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const G=GROUND(),st
 if(hx===null){hx=innerWidth-S()-26;x=hx;y=G}
 if(mode=='hold'){const dist=y<G?G-y:y-G;if(dist>30||still){setMode(y<G?(dist>70?'chute':'fall'):(dist>260?'fly':'rope'));vy=0}}
 if(mode=='fall'&&G-y>150&&vy<500){setMode('chute');vy=0}
+if(mode=='rope'&&y-G>220){setMode('fly')}
 if(mode=='fall'){vy+=1800*dt;y+=vy*dt;x+=(hx-x)*Math.min(1,dt*6);if(y>=G){y=G;const imp=Math.min(.22,vy/4000);vy=0;setMode('idle');squash(imp)}}
 if(mode=="chute"){y+=Math.max(150,(G-y)*.8)*dt;x=hx+Math.sin(t/520)*14;if(y>=G-2){y=G;x=hx;setMode('idle');squash(.08);joy(900)}}
 if(mode=='fly'){y-=Math.max(140,(y-G)*1.1)*dt;x=hx+Math.sin(t/600)*10;if(y<=G+1){y=G;x=hx;setMode('idle');squash(.06);joy(900)}}

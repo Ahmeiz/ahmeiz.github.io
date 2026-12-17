@@ -776,7 +776,7 @@ pupil.setAttribute('transform',`translate(${gx.toFixed(2)} ${gy.toFixed(2)})`);
 head.style.transform=mode=='idle'&&px>=0?`rotate(${Math.max(-9,Math.min(9,(px-cx)/40)).toFixed(1)}deg)`:'';
 if(joyT>0){joyT-=dt*1000;cls('joy',true)}else cls('joy',false);
 idle+=dt;if(mode=='idle'&&idle>30&&!d.classList.contains('zzz'))cls('zzz',true);
-if(!greeted&&t>2500&&mode=='idle'){greeted=true;say('Hi, I\'m Biscuit! Give me a pet, and help me find the bones and treats hidden around this page.',5600)}
+if(!greeted&&t>2500&&mode=='idle'){greeted=true;say('Hi, I\'m Biscuit! Give me a pet, and help me find the 5 bones and treats hidden around this page.',5600)}
 requestAnimationFrame(tick)}
 function hopStart(g){hopGoal=g;hopFrom=hx;hopTo=hx+Math.sign(g-hx)*Math.min(70,Math.abs(g-hx));hopP=0;setMode('hop')}
 function confetti(){const r=d.getBoundingClientRect(),ox=r.left+r.width*.86,oy=r.top+r.height*.38,C=['#4d7cff','#9db6ff','#ffd166','#ff7aa2','#f3f1ec'];
@@ -814,7 +814,7 @@ function toyTick(dt){if(!toy||toy.held||toy.landed)return;const fl=innerHeight-4
 if(toy.x<24){toy.x=24;toy.vx=Math.abs(toy.vx)*.3}if(toy.x>W-62){toy.x=W-62;toy.vx=-Math.abs(toy.vx)*.3}if(toy.y<-40&&toy.vy<0)toy.vy*=.6;
 if(toy.y>=fl){toy.y=fl;if(Math.abs(toy.vy)>260){toy.vy*=-.32;toy.vx*=.6}else{toy.vy=0;toy.vx=0;toy.landed=true;toy.rot=0}}placeToy()}
 function eat(){toy.eating=true;const t=toy;joy(2200);t.el.classList.add('chew');say(t.b?'Nom nom! Thank you!':'Crunch! Delicious.',1800);
-setTimeout(()=>{t.el.style.transition='opacity .35s';t.el.style.opacity='0';for(let i=0;i<4;i++)setTimeout(heart,i*110);found++;upd();if(found==TOTAL){setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(heart,i*100);say('You found them all! Best human ever.',3000)},500)}setTimeout(()=>{t.el.remove();if(toy===t)toy=null},400)},1500)}
+setTimeout(()=>{t.el.style.transition='opacity .35s';t.el.style.opacity='0';for(let i=0;i<4;i++)setTimeout(heart,i*110);found++;upd();if(found==TOTAL){setTimeout(()=>{confetti();setTimeout(confetti,500);for(let i=0;i<8;i++)setTimeout(heart,i*100);say('You found them all! Best human ever.',3000)},500)}setTimeout(()=>{t.el.remove();if(toy===t)toy=null},400)},1500)}
 const upd=()=>{};setTimeout(hide,1400);
 }
 </script>

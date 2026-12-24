@@ -91,7 +91,7 @@ nav .cv:hover{background:var(--ac);color:#fff}nav .cv svg{width:16px;height:16px
 @media(max-width:760px){.proof .w{grid-template-columns:repeat(2,minmax(0,1fr))}.proof .c{border-top:1px solid var(--line)}.proof .c:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <section class="proof" aria-label="Key numbers"><div class="w">
- <div class="c"><b><span data-n="20" data-d="0">0</span><i>×</i></b><p>faster channel growth after I built my AI workflow</p></div>
+ <div class="c"><b><span data-n="14" data-d="0">0</span><i>×</i></b><p>faster channel growth after I built my AI workflow</p></div>
  <div class="c"><b><span data-n="2.6" data-d="1">0</span><i>M+</i></b><p>views across my YouTube channel</p></div>
  <div class="c"><b>$<span data-n="1.6" data-d="1">0</span><i>M+</i></b><p>in media partnerships I managed for global brands</p></div>
  <div class="c"><b>Hours<i>.</i></b><p>to stand up an AI voice agent once the client details are in hand</p></div>
@@ -180,7 +180,7 @@ nav .cv:hover{background:var(--ac);color:#fff}nav .cv svg{width:16px;height:16px
 .rate{margin-bottom:22px}
 .rate .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
 .rate .t span{color:var(--mute);font-size:14px}
-.rate .t b{font:300 30px/1 "Plus Jakarta Sans"}
+.rate .t b{font:300 30px/1 "Plus Jakarta Sans";flex:none}
 .rate .tr{height:44px;background:var(--card2);border-radius:10px;overflow:hidden}
 .rate .f{height:100%;width:0;border-radius:10px;background:#4a4a52;transition:width 1.4s cubic-bezier(.2,.8,.2,1);min-width:6px}
 .rate.ai .f{background:linear-gradient(90deg,#2f5bff,var(--ac2))}
@@ -221,24 +221,55 @@ nav .cv:hover{background:var(--ac);color:#fff}nav .cv svg{width:16px;height:16px
 .bar .t span:last-child{font-weight:600}
 .bar .tr{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}
 .bar .f{height:100%;width:0;background:var(--ac);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.dash{margin-top:16px;padding:44px 40px 36px}
+.dash h3{font-size:clamp(28px,3.4vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+.dash .dl{color:var(--mute);margin:0;font-size:17px;line-height:1.65;max-width:50em}
+.dash .dl+.dl{color:var(--ink);margin-top:14px}
+.dash .note{margin:12px 0 0;font-size:12.5px}
+.dash h4{font:600 20px/1.3 "Plus Jakarta Sans";margin:44px 0 6px}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:36px 0 40px;border-block:1px solid var(--line)}
+.pil div{padding:26px 24px 28px;border-left:1px solid var(--line)}
+.pil div:first-child{border-left:0;padding-left:0}.pil div:last-child{padding-right:0}
+.pil svg{display:block;width:24px;height:24px;fill:none;stroke:var(--ac2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.pil b{display:block;font:600 18px/1.3 "Plus Jakarta Sans";margin-bottom:8px}
+.pil p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
+.dt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.dt button{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line);transition:border-color .2s,background .2s}
+.dt button:hover{border-color:#44444c}
+.dt button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.dt button[aria-selected=true]{border-color:var(--ac);background:rgba(77,124,255,.1)}
+.dt b{display:block;font:600 15.5px/1.3 "Plus Jakarta Sans"}
+.dt span{color:var(--mute);font-size:13px}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0a0b}
+.shot:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1800/855}
+.fnd{list-style:none;margin:0;padding:0}
+.fnd li{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.fnd li:last-child{border-bottom:0}
+.fnd b{font:300 34px/1.1 "Plus Jakarta Sans";color:var(--ac2);letter-spacing:-.02em;white-space:nowrap}
+.fnd span{color:var(--mute);font-size:15px;line-height:1.5}
+.fnd strong{display:flex;gap:12px;align-items:center;font:600 16px/1.4 "Plus Jakarta Sans"}
+.fnd svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.dash{padding:30px 24px 26px}.pil{grid-template-columns:repeat(2,minmax(0,1fr))}.pil div:nth-child(3){border-left:0;padding-left:0}.pil div:nth-child(2){padding-right:0}.pil div:nth-child(n+3){border-top:1px solid var(--line)}.fnd li{grid-template-columns:185px minmax(0,1fr);gap:8px 20px}.fnd b{font-size:28px;grid-row:span 2;align-self:start}}
+@media(max-width:520px){.dash .dl{font-size:16px}.pil{grid-template-columns:minmax(0,1fr);margin:28px 0 30px}.pil div,.pil div:nth-child(2),.pil div:nth-child(3){display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:16px;padding:20px 0;border-left:0}.pil div+div{border-top:1px solid var(--line)}.pil svg{grid-row:span 2;margin:0}.pil b{margin-bottom:4px}.fnd li{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 0}.fnd b{grid-row:auto}.fnd strong{margin-top:4px}.dt button{padding:11px 10px;text-align:center}.dt span{display:none}}
 @media(max-width:900px){.grow,.sys{grid-template-columns:minmax(0,1fr)}.panel{padding:24px}}
 @media(max-width:520px){.kp{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec dark2" id="work"><div class="w">
  <p class="eye">TechSpective</p>
- <h2 class="h2">I tested my AI systems on my own channel. <b>Growth went 20× faster.</b></h2>
- <p class="lead">TechSpective took more than four years to reach 1,000 subscribers. In October 2026 I switched production to the AI workflow I designed. Eight weeks later it was close to 1,800.</p>
+ <h2 class="h2">I tested my AI systems on my own channel. <b>Growth went 14× faster.</b></h2>
+ <p class="lead">TechSpective took almost three years to reach its first 1,000 subscribers. In fall 2026 I moved production to the AI workflow I designed. The next 800 took eight weeks.</p>
  <div class="grow">
   <div class="panel">
    <h3>Subscribers gained per month</h3>
-   <p class="sub">Before and after the AI workflow</p>
-   <div class="rate"><div class="t"><span>2022 – Sep 2026 · manual production</span><b>~22<small>/mo</small></b></div><div class="tr"><div class="f" data-w="5.2%"></div></div></div>
-   <div class="rate ai"><div class="t"><span>Oct – Dec 2026 · AI workflow</span><b>~420<small>/mo</small></b></div><div class="tr"><div class="f" data-w="100%"></div></div></div>
-   <div class="mult"><b>20×</b><span>faster subscriber growth once production moved to the AI workflow</span></div>
+   <p class="sub">Before and after the AI workflow · YouTube Analytics</p>
+   <div class="rate"><div class="t"><span>Nov 2023 – Oct 22, 2026 · mostly manual</span><b>~29<small>/mo</small></b></div><div class="tr"><div class="f" data-w="7.1%"></div></div></div>
+   <div class="rate ai"><div class="t"><span>Oct 23 – Dec 19, 2026 · AI workflow</span><b>~400<small>/mo</small></b></div><div class="tr"><div class="f" data-w="100%"></div></div></div>
+   <div class="mult"><b>14×</b><span>faster subscriber growth once production moved to the AI workflow</span></div>
   </div>
   <div class="mile">
-   <div><small>First 1,000 subscribers</small><b>4+ years</b><span>manual production, 2022 – Oct 2026</span></div>
-   <div><small>Next ~800 subscribers</small><b><em>8 weeks</em></b><span>with the AI workflow, Oct 23 – Dec 17, 2026</span></div>
+   <div><small>First 1,000 subscribers</small><b>~3 years</b><span>mostly manual production, Nov 2023 – Oct 2026</span></div>
+   <div><small>Next ~800 subscribers</small><b><em>8 weeks</em></b><span>with the AI workflow, Oct 23 – Dec 19, 2026</span></div>
    <div><small>Share of all subscribers</small><b><em>44%</em> in 8 weeks</b><span>plus 2.6M+ lifetime views and YouTube Partner Program since Oct 2026</span></div>
   </div>
  </div>
@@ -254,6 +285,18 @@ nav .cv:hover{background:var(--ac);color:#fff}nav .cv svg{width:16px;height:16px
    <p class="sub">~92K views across four AI-built videos · YouTube Studio, Dec 16, 2026</p>
    <div class="vids" id="vids"></div>
   </div>
+ </div>
+ <div class="panel dash" id="dashboard">
+  <h3>A decision engine for my channel</h3>
+  <p class="dl">Every call on TechSpective, from what to make next to how long it runs to what to fix first, is backed by the channel's own evidence. I built an analytics system with Claude that pulls from YouTube's official APIs, turns thousands of data points into ranked, plain-language moves with a confidence rating on each, and feeds them straight into my AI production pipeline.</p>
+  <p class="dl">It doesn't decide for me. It shows me where the evidence is strongest, and I make the call.</p>
+  <div class="pil" id="pil"></div>
+  <div class="dt" id="dt" role="tablist" aria-label="Dashboard pages"></div>
+  <a class="shot" id="shot" role="tabpanel" target="_blank" rel="noopener"><img id="shotI" width="1800" height="855" loading="lazy" decoding="async"></a>
+  <p class="note">The live dashboard, data to Dec 19, 2026, revenue hidden. Select the image to see it full size.</p>
+  <h4>What it surfaced, and what I decided</h4>
+  <ul class="fnd" id="fnd"></ul>
+  <div class="chips" id="c2"></div>
  </div>
 </div></section>
 
@@ -497,6 +540,16 @@ $('caps').innerHTML=caps.map(c=>`<div class="cap"><svg viewBox="0 0 24 24">${CI[
 /* flagship */
 $('c1').innerHTML=['Claude','Python','Remotion','Blender','Whisper','Local voice model','FLUX + Qwen image','YouTube APIs','Buffer','Final Cut Pro'].map(t=>`<span>${t}</span>`).join('');
 $('vids').innerHTML=[['34K','views in 72 hours','I Ran Qwen 4 on My M5 Max Mac Studio','Fully animated · 54K+ views total'],['289','subscribers from one video','I Set Up My Own Private AI','My best subscriber converter · 28K+ views'],['100%','3D reconstruction','How a Learjet Fell 26,000 Feet','No footage existed, so I rebuilt the flight in Blender'],['6','Shorts per release','The Downfall of Bitcoin?','Auto-cut, captioned and scheduled to Instagram and TikTok']].map(v=>`<div class="vid"><div class="n">${v[0]}<small>${v[1]}</small></div><div><b>${v[2]}</b><span>${v[3]}</span></div></div>`).join('');
+/* dashboard */
+const DB=[['overview','Overview','How is the channel doing?','YouTube dashboard overview: views, watch time and net subscribers for the last 28 days, a daily trend with upload dates, and the next best moves'],['actions','Actions','What should I fix first?','Dashboard actions page: two open fixes ranked by potential gain, each with its click-through against the median and a confidence level'],['ideas','Ideas','What should I make next?','Dashboard ideas page: a recommended next video scored 88 out of 100, a ranked list of topics, and the first idea in each lane: Double down, New angles and Explore']];
+$('dt').innerHTML=DB.map((d,i)=>`<button role="tab" id="dt${i}" aria-controls="shot"><b>${d[1]}</b><span>${d[2]}</span></button>`).join('');
+function dsh(i){[...$('dt').children].forEach((b,j)=>{b.setAttribute('aria-selected',j==i);b.tabIndex=j==i?0:-1});const u='work/stats-'+DB[i][0]+'.webp';$('shot').href=u;$('shot').setAttribute('aria-labelledby','dt'+i);$('shotI').src=u;$('shotI').alt=DB[i][3]}
+$('dt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dsh(+b.id.slice(2))});
+$('dt').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(!d)return;e.preventDefault();const n=([...$('dt').children].indexOf(document.activeElement)+d)%3;dsh(n);$('dt'+n).focus()});
+dsh(0);
+$('pil').innerHTML=[['<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M8 11h1.5l1.5-3 1.5 5 1-2H15"/>','Diagnoses','Pinpoints what is holding each video back, whether packaging, opening or length, and ranks what to fix first.'],['<path d="M4 6h16M4 12h11M4 18h6"/>','Prioritises','Scores every video idea from 0 to 100 against five sources of evidence, so the next video is a decision, not a guess.'],['<path d="M4 4h9l4 4v4M4 4v16h7M8 10h5M8 14h3M14 18h7M18 15l3 3-3 3"/>','Feeds production','Writes the brief my AI production chats read before every stage, and keeps the upload log current on its own.'],['<path d="M20 11a8 8 0 0 0-14.5-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.5 4l2.5-2.5M21 20v-5.5h-5.5"/>','Runs itself, transparently','Refreshes twice a week, then sleeps. Every recommendation follows clear rules on my own numbers, never a black-box AI guess.']].map(x=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${x[0]}</svg><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
+$('fnd').innerHTML=[['33% vs 21%','of the video watched: 10–15 minute videos against 15+ minutes','10–15 minutes is now my target length'],['39%','of viewers leave in the first 30 seconds of my median video','Openings are the priority'],['0.6% vs 3.6%','click-through against my median, on a video that holds its viewers','Repackage it, don\'t remake it'],['About 4×','more earned per 1,000 views by Setup & smart home videos than my other videos','More Setup & smart home videos']].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${f[2]}</strong></li>`).join('');
+$('c2').innerHTML=['Claude','YouTube Data API','YouTube Analytics API','YouTube Reporting API','HTML/CSS/JS'].map(t=>`<span>${t}</span>`).join('');
 document.querySelectorAll('[data-w]').forEach(e=>io.observe(e));
 
 /* aivion */
@@ -557,7 +610,7 @@ $('sw').innerHTML=[['#F58220','Orange'],['#0E1726','Ink'],['#0A1220','Midnight']
 /* experience */
 const XP=[['Aivion','Aug 2022 – present','Founder & Digital Strategy Lead','AI & digital agency · Mississauga',['Lead every engagement from discovery and proposal to launch and support','Architected AI voice receptionists, agentic workflows and a repeatable deployment playbook','Designed conversion-focused websites and lead-gen pages for healthcare and real estate clients'],[['Hours','to build an AI agent'],['4','systems shipped']],['AI implementation','Solution design','Client delivery','Web & UX']],
 ['Brunico','Sept 2025 – May 2026','Marketing Coordinator','Brunico Communications · Realscreen & NATPE · Toronto',['Primary marketing point of contact for Realscreen and NATPE, two global B2B media brands','Managed contra partnership agreements valued at $1.6M+','Supported the Realscreen paywall launch and the first fully digital Realscreen Awards','Ran lifecycle campaigns in Marketo with segmentation and reporting'],[['$1.6M+','partnerships'],['2','global brands']],['Marketo','Lifecycle email','Partnerships','Analytics']],
-['TechSpective','2022 – present','Creator & Systems Builder','YouTube tech channel · 2.6M+ views',['Write, voice and produce tech storytelling videos','Designed and built the AI production pipeline that runs the channel','Grew about 20× faster after switching to the AI workflow; monetized Oct 2026'],[['2.6M+','views'],['~1,800','subscribers']],['Storytelling','Video production','AI pipelines','YouTube analytics']]];
+['TechSpective','Nov 2023 – present','Creator & Systems Builder','YouTube tech channel · 2.6M+ views',['Write, voice and produce tech storytelling videos','Designed and built the AI production pipeline that runs the channel','Grew about 14× faster after switching to the AI workflow; monetized Oct 2026'],[['2.6M+','views'],['1,800+','subscribers']],['Storytelling','Video production','AI pipelines','YouTube analytics']]];
 $('xp').innerHTML=XP.map(x=>`<article class="job"><div class="when"><b>${x[0]}</b>${x[1]}</div><div><h3>${x[2]}</h3><p class="org">${x[3]}</p><ul>${x[4].map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="sk"><div class="big">${x[5].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div><small>Skills used</small><div class="tg">${x[6].map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
 $('edu').innerHTML=[['2022','BA, Digital Enterprise Management','University of Toronto'],['2023','Google UX Design Specialization','Coursera'],['2024','Microsoft Dynamics 365 CRM & Power Platform','Udemy']].map(e=>`<div><small>${e[0]}</small><b>${e[1]}</b><span>${e[2]}</span></div>`).join('');
 

@@ -929,7 +929,7 @@ setTimeout(()=>{unlocked=true;let n=0;const go=()=>{if(cine.open){pass.hidden=fa
 function placeToy(){toy.el.style.transform=`translate(${toy.x}px,${toy.y}px) rotate(${toy.rot}deg)`}
 function grab(e,b,ev){const r=e.getBoundingClientRect();e.remove();const el=document.createElement('div');el.className='pfly';el.innerHTML=b?BONE:TREAT;el.style.left=el.style.top='0';document.body.appendChild(el);
 if(toy&&!toy.eating)pile.push(toy);toy={el,x:r.left,y:r.top,vx:0,vy:0,held:true,landed:false,b,smp:[],off:[ev.clientX-r.left,ev.clientY-r.top],moved:false,sx:ev.clientX,sy:ev.clientY,rot:0,eating:false};placeToy();idle=0;cls('zzz',false)}
-function release(){if(!toy||!toy.held)return;toy.held=false;if(++found==TOTAL)setTimeout(win,6000);const q=toy.smp;let vx=0,vy=0;if(q.length>1){const a=q[0],b=q[q.length-1],dt=Math.max(16,b[0]-a[0]);vx=(b[1]-a[1])/dt*1000;vy=(b[2]-a[2])/dt*1000}
+function release(){if(!toy||!toy.held)return;toy.held=false;found++;const q=toy.smp;let vx=0,vy=0;if(q.length>1){const a=q[0],b=q[q.length-1],dt=Math.max(16,b[0]-a[0]);vx=(b[1]-a[1])/dt*1000;vy=(b[2]-a[2])/dt*1000}
 if(!toy.moved){const dr=d.getBoundingClientRect(),dx=dr.left+dr.width/2-toy.x;vx=Math.sign(dx)*Math.min(700,Math.abs(dx)*1.1);vy=-520}
 toy.vx=Math.max(-1500,Math.min(1500,vx*.9));toy.vy=Math.max(-1500,Math.min(1500,vy*.9));if(!toy.moved||Math.hypot(vx,vy)>300)say(line('ooh').replace('#',toy.b?'bone':'treat'),1700)}
 addEventListener('pointermove',e=>{if(!toy||!toy.held)return;const now=performance.now();toy.smp.push([now,e.clientX,e.clientY]);toy.smp=toy.smp.filter(q=>now-q[0]<110);if(Math.hypot(e.clientX-toy.sx,e.clientY-toy.sy)>6)toy.moved=true;toy.x=e.clientX-toy.off[0];toy.y=e.clientY-toy.off[1];toy.rot=Math.max(-30,Math.min(30,(e.movementX||0)*2));placeToy()});
